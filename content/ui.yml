@@ -21,9 +21,10 @@ site:
   title:
     ko: 이소컴퍼니
     en: ISO Company
+  # 메인 페이지의 제목(브라우저 탭·검색 결과·링크 공유)입니다. 회사 이름만 둡니다.
   metaTitle:
-    ko: 업무 전산 구축 | 이소컴퍼니
-    en: Custom business systems | ISO Company
+    ko: 이소컴퍼니
+    en: ISO Company
   # 화면에는 나오지 않습니다. 검색 결과 설명의 앞부분입니다.
   descriptionLead:
     ko: 입력, 승인, 정산, 서류를 업무에 맞춘 전산으로 구축합니다.
