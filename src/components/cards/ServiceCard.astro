@@ -71,12 +71,11 @@ const version = latest?.version ?? service.currentVersion;
 		color: var(--theme-muted);
 	}
 	.service-card__title {
-		margin-bottom: 0.25rem;
+		margin-bottom: 0.4rem;
+		font-size: var(--font-size-md);
+		font-weight: 700;
 	}
 	.service-card__title a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
 		text-decoration: none;
 	}
 	.service-card__title a:hover {
@@ -86,7 +85,9 @@ const version = latest?.version ?? service.currentVersion;
 	.service-card__arrow svg {
 		width: 0.65em;
 		height: 0.65em;
-		display: block;
+		display: inline-block;
+		margin-left: 0.3rem;
+		vertical-align: baseline;
 	}
 	.service-card__subname {
 		margin-bottom: 1rem;
@@ -95,11 +96,11 @@ const version = latest?.version ?? service.currentVersion;
 	}
 	.service-card__tagline {
 		margin-bottom: 0.75rem;
-		font-size: var(--font-size-md);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.service-card__summary {
-		margin-bottom: 2rem;
+		margin-bottom: 1.75rem;
+		font-size: var(--font-size-sm);
 		color: var(--theme-muted);
 	}
 	.service-card__actions {

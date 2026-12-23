@@ -76,7 +76,8 @@ Actions 탭에서 손으로 실행하면 됩니다.
 
 | 경로 | 내용 |
 | --- | --- |
-| `/` | 프로그램 목록 · 문의 양식 |
+| `/` | 전산 구축 소개 · 예시 전산 · 구축 사례 · 프로그램 · 문의 양식 |
+| `/systems` | 업무 전산 구축 — 구축 범위 · 사례 · 진행 순서 · FAQ |
 | `/bible-onair` | Bible OnAir 상세 |
 | `/do-it` | Do-It 상세 (웹앱 — "웹에서 열기"는 `doit.isocompany.co.kr`) |
 | `/contact/thanks` | 문의 전송 완료 안내 |
@@ -91,6 +92,8 @@ Actions 탭에서 손으로 실행하면 됩니다.
 content/              ★ 화면에 보이는 글자는 전부 여기 (YAML)
   site.yml            브랜드 · 도메인 · 문의 메일
   ui.yml              첫 화면 · 버튼 · 문의 양식 · 푸터
+  systems.yml         업무 전산 구축 페이지 (사례는 첫 화면도 함께 씁니다)
+  demo.yml            첫 화면 예시 전산의 문구와 지어낸 자료
   og.yml              링크 공유 사진의 글자
   services/
     bible-onair.yml   서비스별 소개 · 기능 · 사용 환경 · FAQ
@@ -100,8 +103,10 @@ src/
   config/
     settings.js     공유 그림 경로 · 지원 언어 (문구는 content/site.yml)
     services.js     프로그램 연결 설정 (문구는 content/services/*.yml)
+    systems.js      content/systems.yml 을 읽어 언어별로 나눕니다
   i18n/ui.js        content/ui.yml 을 읽어 주는 얇은 층 + 로케일 경로 헬퍼
   lib/site-meta.js  서비스 목록에서 사이트 설명 한 줄을 만듭니다
+  lib/demo.js       예시 전산의 상태 · 동작 · 그리기
   styles/           Odyssey 기반 디자인 토큰 / 타이포 / 리셋
   components/       Header, Footer, 버튼, 카드, 상세 페이지 섹션, 문의 폼
   layouts/          Base(문서 뼈대), Page(헤더+푸터 포함)
@@ -141,6 +146,8 @@ data/
 | 첫 화면 · 버튼 · 문의 양식 · 푸터 | `content/ui.yml` |
 | 서비스 소개 · 기능 · 화면 설명 · 사용 환경 · FAQ | `content/services/<이름>.yml` |
 | 브랜드 표기 · 도메인 · 문의 메일 | `content/site.yml` |
+| 구축 범위 · 사례 · 진행 순서 · 전산 FAQ | `content/systems.yml` |
+| 첫 화면 예시 전산 | `content/demo.yml` |
 | 링크 공유 사진의 글자 | `content/og.yml` |
 
 항목마다 `ko`(한국어)와 `en`(영어)이 나란히 있습니다. 둘 다 채워야 합니다.
@@ -207,15 +214,25 @@ lede:
 문구가 아닌 **연결 설정**(내려받기 주소·화면 그림 경로·릴리스 저장소 위치)은
 `src/config/services.js` 와 `src/config/settings.js` 에 남아 있습니다.
 
+### 구축 사례와 예시 전산
+
+**이 저장소는 공개입니다. 고객사의 이름·주소·화면·자료를 넣지 마세요.** 주석과 커밋 메시지도 공개됩니다.
+
+- 사례는 `content/systems.yml` 의 `cases.items` 에 **업종과 처리 과정만** 적습니다. 항목을 더하면 첫 화면과
+  `/systems` 양쪽에 나옵니다.
+- 실제 화면 대신 첫 화면에 지어낸 회사의 작은 전산을 둡니다. 납품을 추가하면 서류의 숫자가 바뀌고, 신청을
+  모두 승인해야 월 마감을 할 수 있으며, 모든 동작이 작업 이력에 남습니다.
+- 동작은 `src/lib/demo.js` 한 곳에 있고 빌드와 브라우저가 같은 `render` 를 씁니다. 입력한 값은 저장하거나
+  보내지 않으며 새로고침하면 처음으로 돌아갑니다.
+
 ### 프로그램 추가
 
 1. `content/services/<이름>.yml` 을 만듭니다. 기존 파일을 복사해 고치는 편이 빠릅니다.
 2. `src/config/services.js` 의 `services` 배열에 연결 설정을 넣습니다
    (`slug` · `status` · 내려받기 방식 · 화면 그림 · 공유 그림 경로).
-3. `content/og.yml` 의 `home.notes` 와 `services` 에 링크 공유 사진 문구를 더합니다.
-4. `scripts/og-home.html` 의 상자를 한 칸 늘립니다. 그림은 저절로 다시 만들어집니다.
+3. `content/og.yml` 의 `services` 에 링크 공유 사진 문구를 더합니다. 그림은 저절로 다시 만들어집니다.
 
-목록 카드, 상세 페이지(`/<slug>`, `/en/<slug>`), 헤더·푸터 링크, 사이트맵, 사이트 설명은
+목록 카드, 상세 페이지(`/<slug>`, `/en/<slug>`), 푸터 링크, 사이트맵, 사이트 설명은
 저절로 따라옵니다.
 
 ### 버전 올릴 때
@@ -323,13 +340,14 @@ Bible OnAir 의 SmartScreen 그림은 `scripts/faq-smartscreen.html` 을 고친 
 | `metaTagline` | `src/config/services.js` | 상세 페이지의 `<title>`, 사이트 설명 |
 
 **사이트 설명은 손으로 적지 않습니다.** `src/lib/site-meta.js` 가 `services.js` 의 목록에서
-`{name} — {metaTagline}` 을 이어 붙여 만들고, 메타 설명과 푸터 문구가 함께 그 값을 씁니다.
+`{name} — {metaTagline}` 을 이어 붙이고 맨 앞에 회사 소개 한 문장(`site.descriptionLead`)을 둡니다.
+푸터에는 그 한 문장만 나옵니다.
 서비스를 넣거나 빼면 저절로 따라오므로, 문구가 옛날 목록으로 남는 일이 없습니다.
 잇는 방식만 바꾸고 싶으면 `ui.js` 의 `site.descriptionItem` · `descriptionJoin` · `descriptionTail`
 세 값을 고치면 됩니다.
 
-홈의 `<title>` 과 첫 화면 문구(`home.title` · `home.lede`)는 서비스 이름을 담지 않습니다.
-만드는 곳이 어떤 성격인지만 밝히므로, 서비스가 늘어도 고칠 필요가 없습니다.
+홈의 `<title>` 과 첫 화면 문구(`home.title` · `home.lede`)는 전산 구축을 설명합니다.
+프로그램 이름을 담지 않으므로 프로그램이 늘어도 고칠 필요가 없습니다.
 
 `canonical` · `hreflang` · 사이트맵은 모두 끝에 슬래시가 붙은 주소를 씁니다
 (`BaseHead.astro` 의 `withSlash`). 한 글자라도 다르면 검색엔진이 다른 페이지로 봅니다.
@@ -343,12 +361,11 @@ Bible OnAir 의 SmartScreen 그림은 `scripts/faq-smartscreen.html` 을 고친 
 
 | 화면 | 그림 | 원본 |
 | --- | --- | --- |
-| 홈 · 404 · 문의 완료 | `og-default(-en).png` | `scripts/og-home.html` |
+| 홈 · 전산 구축 · 404 · 문의 완료 | `og-default(-en).png` | `scripts/og-home.html` |
 | Bible OnAir | `og-bible-onair(-en).png` | `scripts/og-bible-onair.html` |
 | Do-It | `og-do-it(-en).png` | `scripts/og-do-it.html` |
 
-그림의 글자는 `content/og.yml` 에 있고, 서비스 한 줄 소개처럼 페이지와 겹치는 문구는
-`content/services/*.yml` 에서 가져옵니다.
+그림의 글자는 `content/og.yml` 에 있고, 홈 그림 속 예시 전산은 `content/demo.yml` 의 자료로 그립니다.
 
 **문구를 고치면 그림은 저절로 다시 만들어집니다.** `Rebuild site` 워크플로가
 그림까지 함께 만듭니다. 터미널을 열 일이 없습니다.
@@ -363,11 +380,8 @@ CHROME_PATH=/path/to/chrome npm run og      # 경로를 직접 줄 때
 원본 HTML 을 브라우저로 열어 **1200x630** 으로 직접 캡처해도 됩니다. 주소 끝에 `#en` 을
 붙이면 영문판이 나옵니다.
 
-서비스를 추가하면 `scripts/og-home.html` 의 상자도 한 칸 늘려 주세요. 배치만은
-자동으로 따라오지 않습니다.
-
-구조화 데이터는 모든 페이지에 `WebSite`, 프로그램 상세 페이지에 `SoftwareApplication`
-이 들어갑니다. 버전과 내려받기 주소는 릴리스 목록과 같은 출처를 쓰므로 따로 손댈
+구조화 데이터는 모든 페이지에 `WebSite`, 홈에 `Organization`, `/systems` 에 `Service`, 프로그램 상세
+페이지에 `SoftwareApplication` 이 들어갑니다. 버전과 내려받기 주소는 릴리스 목록과 같은 출처를 쓰므로 따로 손댈
 필요가 없습니다.
 
 ## 다운로드 수 기록

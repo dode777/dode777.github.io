@@ -4,7 +4,6 @@ import Logo from '../Logo.astro';
 import Button from '../buttons/Button.astro';
 import ThemeToggle from '../theme-switcher/ThemeToggle.astro';
 import LangToggle from '../LangToggle.astro';
-import { services } from '../../config/services.js';
 import {
 	getLangFromUrl,
 	useTranslations,
@@ -16,11 +15,9 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const navItems = [
-	{ title: t('nav.home'), href: localizePath('/', lang) },
-	...services.map((service) => ({
-		title: service[lang].name,
-		href: localizePath(`/${service.slug}`, lang),
-	})),
+	{ title: t('nav.systems'), href: localizePath('/systems', lang) },
+	{ title: t('nav.cases'), href: `${localizePath('/systems', lang)}#cases` },
+	{ title: t('nav.programs'), href: `${localizePath('/', lang)}#programs` },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -48,7 +45,7 @@ const contactLink = contactHref(Astro.url.pathname, lang);
 		</div>
 
 		<div class="header__nav" id="siteNav">
-			<nav aria-label={t('nav.services')}>
+			<nav aria-label={t('nav.label')}>
 				<ul>
 					{
 						navItems.map((item) => (
@@ -133,6 +130,7 @@ const contactLink = contactHref(Astro.url.pathname, lang);
 		z-index: 100;
 	}
 	.header__logo-link {
+		display: flex;
 		color: inherit;
 		text-decoration: none;
 	}

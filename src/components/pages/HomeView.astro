@@ -1,27 +1,61 @@
 ---
 import Page from '../../layouts/Page.astro';
-import Container from '../core/Container.astro';
 import Section from '../sections/Section.astro';
 import HomeHero from '../sections/HomeHero.astro';
+import ChangeTable from '../sections/ChangeTable.astro';
+import CaseList from '../sections/CaseList.astro';
 import ServiceCard from '../cards/ServiceCard.astro';
 import ContactSection from '../sections/ContactSection.astro';
+import settings from '../../config/settings.js';
 import { services } from '../../config/services.js';
-import { getLangFromUrl, useTranslations } from '../../i18n/ui.js';
+import { systems } from '../../config/systems.js';
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const { cases } = systems[lang];
+
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: settings.brand,
+	url: settings.url,
+	email: settings.contactEmail,
+	description: t('site.descriptionLead'),
+};
 ---
 
 <Page>
+	<script
+		slot="head"
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(organizationSchema)}
+	/>
+
 	<HomeHero />
 
-	<Container>
-		<section class="services" id="services" aria-label={t('site.title')}>
-			<div class="services__grid">
-				{services.map((service) => <ServiceCard service={service} />)}
-			</div>
-		</section>
-	</Container>
+	<Section title={t('home.changeTitle')} id="change" narrow={false} aside>
+		<ChangeTable />
+	</Section>
+
+	<Section title={cases.title} id="cases" narrow={false}>
+		<CaseList items={cases.items} brief />
+		<p class="home-more">
+			<a href={`${localizePath('/systems', lang)}#cases`}>{t('home.casesMore')}</a>
+		</p>
+	</Section>
+
+	<Section
+		title={t('home.programsTitle')}
+		lede={t('home.programsLede')}
+		id="programs"
+		narrow={false}
+	>
+		<div class="programs">
+			{services.map((service) => <ServiceCard service={service} />)}
+		</div>
+	</Section>
 
 	<Section title={t('contact.title')} id="contact" surface narrow={false}>
 		<ContactSection />
@@ -29,15 +63,16 @@ const t = useTranslations(lang);
 </Page>
 
 <style>
-	.services {
-		margin: var(--section-margin) auto;
-		scroll-margin-top: 5.5rem;
+	.home-more {
+		margin: 2rem 0 0 0;
 	}
-	.services__grid {
+	.home-more a {
+		font-weight: 700;
+		text-underline-offset: 0.25em;
+	}
+	.programs {
 		display: grid;
-		/* auto-fit 은 빈 트랙을 접기 때문에, 항목이 하나면 카드가 한 줄을 채우고
-		   둘 이상이면 두 칸으로 나뉩니다. */
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
 		gap: var(--theme-grid-gap);
 	}
 </style>

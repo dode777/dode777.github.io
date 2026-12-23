@@ -1,24 +1,42 @@
 /* 자동 생성 파일입니다. 고치지 마세요.
-   문구는 content/og.yml 과 content/services/*.yml 에 있고,
+   문구는 content/og.yml 과 content/demo.yml 에 있고,
    npm run build 가 이 파일을 다시 만듭니다. */
 window.OG = {
 	"ko": {
 		"eyebrow": "ISO SERVICE",
 		"home": {
-			"headline": "북적이는\n1인 스튜디오",
+			"headline": "업무에 맞춘\n전산을 구축합니다",
 			"foot": "isocompany.co.kr",
-			"cards": [
-				{
-					"name": "Bible OnAir(바이블온에어)",
-					"tagline": "예배용 성경 구절 프롬프터",
-					"note": "Windows · 무료"
-				},
-				{
-					"name": "두잇(Do-It)",
-					"tagline": "할 일·복약·구독료 체크 앱",
-					"note": "웹앱 · 설치 없음"
-				}
-			]
+			"sub": "입력 · 승인 · 정산 · 서류",
+			"demo": {
+				"company": "예시상사 납품 관리",
+				"menu": [
+					"오늘 입력",
+					"신청 승인",
+					"월 마감",
+					"작업 이력"
+				],
+				"rows": [
+					{
+						"client": "가나상회",
+						"item": "사과",
+						"qty": 12,
+						"amount": "384,000원"
+					},
+					{
+						"client": "다라마트",
+						"item": "감귤",
+						"qty": 20,
+						"amount": "420,000원"
+					},
+					{
+						"client": "바사식품",
+						"item": "배",
+						"qty": 8,
+						"amount": "304,000원"
+					}
+				]
+			}
 		},
 		"services": {
 			"bible-onair": {
@@ -38,20 +56,38 @@ window.OG = {
 	"en": {
 		"eyebrow": "ISO SERVICE",
 		"home": {
-			"headline": "A crowded\none-person studio",
+			"headline": "Systems built\nto fit your work",
 			"foot": "isocompany.co.kr",
-			"cards": [
-				{
-					"name": "Bible OnAir(바이블온에어)",
-					"tagline": "A scripture prompter for worship",
-					"note": "Windows · free"
-				},
-				{
-					"name": "Do-It",
-					"tagline": "A checklist for tasks, pills and bills",
-					"note": "Web app · no install"
-				}
-			]
+			"sub": "Entry · approvals · settlement · paperwork",
+			"demo": {
+				"company": "Example Trading Deliveries",
+				"menu": [
+					"Entry",
+					"Requests",
+					"Closing",
+					"History"
+				],
+				"rows": [
+					{
+						"client": "Alpha Store",
+						"item": "Apples",
+						"qty": 12,
+						"amount": "₩384,000"
+					},
+					{
+						"client": "Beta Mart",
+						"item": "Citrus",
+						"qty": 20,
+						"amount": "₩420,000"
+					},
+					{
+						"client": "Gamma Foods",
+						"item": "Pears",
+						"qty": 8,
+						"amount": "₩304,000"
+					}
+				]
+			}
 		},
 		"services": {
 			"bible-onair": {

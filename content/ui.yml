@@ -21,8 +21,12 @@ site:
     ko: ISO Service
     en: ISO Service
   metaTitle:
-    ko: 북적이는 1인 스튜디오 | 이소서비스
-    en: A crowded one-person studio | ISO Service
+    ko: 업무 전산 구축 | 이소서비스
+    en: Custom business systems | ISO Service
+  # 회사를 설명하는 한 문장입니다. 검색 결과 설명의 앞부분과 푸터에 함께 나옵니다.
+  descriptionLead:
+    ko: 입력, 승인, 정산, 서류 출력을 회사의 업무 순서에 맞춘 전산으로 구축합니다.
+    en: Internal systems for entry, approvals, settlement and paperwork, built to fit how your company works.
   descriptionItem:
     ko: '{name} — {tagline}'
     en: '{name} — {tagline}'
@@ -54,9 +58,18 @@ a11y:
 
 # ── 헤더 메뉴
 nav:
-  home:
-    ko: 홈
-    en: Home
+  label:
+    ko: 주 메뉴
+    en: Main menu
+  systems:
+    ko: 전산 구축
+    en: Systems
+  cases:
+    ko: 구축 사례
+    en: Past work
+  programs:
+    ko: 프로그램
+    en: Programs
   contact:
     ko: 문의
     en: Contact
@@ -64,13 +77,67 @@ nav:
 # ── 첫 화면
 home:
   title:
-    ko: 북적이는 1인 스튜디오
-    en: A crowded one-person studio
-  lede:
     ko: |-
-      아래에서 확인해보세요.
+      업무에 맞춘
+      전산을 구축합니다
     en: |-
-      Take a look below.
+      Internal systems built
+      to fit your work
+  lede:
+    ko: 입력, 승인, 정산, 서류 출력을 한 시스템에서 처리합니다. 엑셀과 수기로 관리하던 자료도 옮겨 드립니다.
+    en: Entry, approvals, settlement and paperwork in one system. Records kept in Excel or on paper are moved over too.
+  ctaContact:
+    ko: 구축 문의
+    en: Discuss a project
+  ctaSystems:
+    ko: 구축 범위 보기
+    en: See what we build
+
+  # 지금 하는 방식과 전산에서 하는 방식을 나란히 놓은 표
+  changeTitle:
+    ko: 전산으로 바뀌는 일
+    en: What changes
+  changeBefore:
+    ko: 지금
+    en: Today
+  changeAfter:
+    ko: 전산 구축 후
+    en: With a system
+  change1Before:
+    ko: 엑셀 파일을 주고받으며 고칩니다.
+    en: Excel files are passed around and edited.
+  change1After:
+    ko: 같은 기록을 함께 보고, 고친 내용은 작업 이력에 남습니다.
+    en: Everyone works on the same record, and edits are kept in the history.
+  change2Before:
+    ko: 같은 숫자를 일보와 청구서에 다시 적습니다.
+    en: The same numbers are typed again into reports and invoices.
+  change2After:
+    ko: 한 번 입력하면 필요한 서류에 같은 값이 들어갑니다.
+    en: One entry fills every document that needs it.
+  change3Before:
+    ko: 신청서를 종이나 사진으로 받습니다.
+    en: Forms arrive on paper or as photos.
+  change3After:
+    ko: 링크로 받아 화면에서 검토하고 승인합니다.
+    en: They come in through a link and are approved on screen.
+  change4Before:
+    ko: 월말에 파일을 모아 계산합니다.
+    en: Files are gathered and added up at month end.
+  change4After:
+    ko: 쌓인 기록으로 집계하고 마감합니다.
+    en: The records are already there to total and close.
+
+  casesMore:
+    ko: 사례와 진행 순서 보기
+    en: See past work and process
+
+  programsTitle:
+    ko: 직접 만들어 배포하는 프로그램
+    en: Programs we publish
+  programsLede:
+    ko: 전산 구축과 별도로 운영하는 서비스입니다.
+    en: Run separately from client work.
 
 # ── 홈의 서비스 카드 버튼
 card:
@@ -102,7 +169,7 @@ status:
 # ── 서비스 상세 페이지
 detail:
   backToHome:
-    ko: 목록으로
+    ko: 프로그램 목록
     en: All programs
   overview:
     ko: 소개
@@ -182,11 +249,11 @@ contact:
     en: Contact
   lede:
     ko: |-
-      사용 중 발생한 문제나 기능 제안을 남겨주세요.
-      적어주신 메일 주소로 빠른 시일 내 답변드리겠습니다.
+      전산 구축 상담과 프로그램 문의를 함께 받습니다.
+      적어주신 메일 주소로 답변드리겠습니다.
     en: |-
-      Report a problem or suggest a feature below.
-      A reply will be sent to the address you provide as soon as possible.
+      Write to us about a new system or one of our programs.
+      A reply will be sent to the address you provide.
   nameLabel:
     ko: 이름
     en: Name
@@ -199,18 +266,30 @@ contact:
   emailPlaceholder:
     ko: name@example.com
     en: name@example.com
+  companyLabel:
+    ko: 회사 또는 단체
+    en: Company or organisation
+  companyPlaceholder:
+    ko: 선택 입력
+    en: Optional
   topicLabel:
     ko: 문의 유형
     en: Topic
+  topicPlaceholder:
+    ko: 선택해 주세요
+    en: Choose one
+  topicSystem:
+    ko: 전산 구축 상담
+    en: A new system
   topicUsage:
-    ko: 사용 방법
-    en: How to use it
+    ko: 프로그램 사용 방법
+    en: Using a program
   topicBug:
-    ko: 오류 신고
-    en: Bug report
+    ko: 프로그램 오류 신고
+    en: Program bug report
   topicFeature:
-    ko: 기능 제안
-    en: Feature request
+    ko: 프로그램 기능 제안
+    en: Program feature request
   topicEtc:
     ko: 기타
     en: Something else
@@ -218,11 +297,11 @@ contact:
     ko: 문의 내용
     en: Message
   messagePlaceholder:
-    ko: 문제가 발생한 상황과 증상을 함께 적어주시면 확인이 빠릅니다.
-    en: Describing the situation and the symptom helps it get looked at faster.
+    ko: 전산 구축은 지금 처리하는 업무와 불편한 점을, 프로그램 오류는 발생한 상황과 증상을 적어주세요.
+    en: For a new system, describe the work and what is difficult today. For a bug, describe the situation and the symptom.
   consentLabel:
-    ko: 답변을 위해 이름과 이메일을 수집하는 데 동의합니다.
-    en: I agree to my name and email being collected so I can be replied to.
+    ko: 답변을 위해 이름과 이메일, 입력한 회사명을 수집하는 데 동의합니다.
+    en: I agree to my name, email and any company name I enter being collected so I can be replied to.
   submit:
     ko: 보내기
     en: Send
@@ -250,12 +329,18 @@ thanks:
 
 # ── 푸터
 footer:
-  services:
-    ko: 서비스
-    en: Services
-  links:
-    ko: 링크
-    en: Links
+  systems:
+    ko: 전산 구축
+    en: Systems
+  programs:
+    ko: 프로그램
+    en: Programs
+  scope:
+    ko: 구축 범위
+    en: What we build
+  process:
+    ko: 진행 순서
+    en: Process
   contact:
     ko: 문의
     en: Contact
@@ -263,8 +348,8 @@ footer:
     ko: GitHub
     en: GitHub
   privacy:
-    ko: 개인정보처리방침
-    en: Privacy Policy
+    ko: Bible OnAir 개인정보처리방침
+    en: Bible OnAir Privacy Policy
   builtWith:
     ko: Odyssey Theme 기반 · Astro로 제작
     en: Based on the Odyssey Theme · Built with Astro

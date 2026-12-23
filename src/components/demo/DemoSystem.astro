@@ -1,0 +1,534 @@
+---
+/**
+ * 첫 화면의 예시 전산. 동작은 src/lib/demo.js, 문구와 자료는 content/demo.yml 에 있습니다.
+ */
+import settings from '../../config/settings.js';
+import { readContent, pickLocale } from '../../content/load.js';
+import { getLangFromUrl } from '../../i18n/ui.js';
+import { PANELS, initialState, openRequests, renderPanel } from '../../lib/demo.js';
+
+const lang = getLangFromUrl(Astro.url) ?? settings.defaultLocale;
+const data = pickLocale(readContent('demo.yml'), lang);
+const state = initialState(data);
+---
+
+<figure class="demo" id="demo">
+	<div class="demo-window" data-demo role="group" aria-label={data.label}>
+		<div class="demo-bar">
+			<p class="demo-bar__name"><strong>{data.company}</strong> {data.system}</p>
+			<button type="button" class="demo-reset" data-act="reset" data-key="reset">{data.reset}</button>
+		</div>
+		<div class="demo-body">
+			<div class="demo-menu" role="tablist" aria-label={data.label}>
+				{
+					PANELS.map((id) => (
+						<button
+							type="button"
+							role="tab"
+							id={`demo-tab-${id}`}
+							aria-controls="demo-panel"
+							aria-selected={String(id === state.panel)}
+							tabindex={id === state.panel ? 0 : -1}
+							data-act="panel"
+							data-value={id}
+						>
+							{data.menu[id]}
+							{id === 'requests' && <span class="demo-count">{openRequests(state)}</span>}
+						</button>
+					))
+				}
+			</div>
+			<div
+				class="demo-panel"
+				id="demo-panel"
+				role="tabpanel"
+				aria-labelledby={`demo-tab-${state.panel}`}
+				set:html={renderPanel(state, data)}
+			/>
+		</div>
+		<p class="visually-hidden" aria-live="polite" data-live></p>
+		<script type="application/json" is:inline data-source set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+	</div>
+	<figcaption class="demo-caption">
+		<span>{data.notice}</span>
+		<span>{data.privacy}</span>
+	</figcaption>
+</figure>
+
+<noscript>
+	<style is:inline>
+		.demo-menu, .demo-reset, .demo-form { display: none !important; }
+		.demo-body { grid-template-columns: minmax(0, 1fr) !important; }
+	</style>
+</noscript>
+
+<script>
+	import { PANELS, act, initialState, openRequests, renderPanel } from '../../lib/demo.js';
+
+	const root = document.querySelector('[data-demo]');
+	if (root) {
+		const data = JSON.parse(root.querySelector('[data-source]').textContent);
+		const state = initialState(data);
+		const panel = root.querySelector('#demo-panel');
+		const live = root.querySelector('[data-live]');
+		const tabs = [...root.querySelectorAll('[role="tab"]')];
+		const count = root.querySelector('.demo-count');
+
+		function draw() {
+			const key = panel.contains(document.activeElement) && document.activeElement.dataset.key;
+			panel.innerHTML = renderPanel(state, data);
+			panel.setAttribute('aria-labelledby', `demo-tab-${state.panel}`);
+			tabs.forEach((tab) => {
+				const on = tab.dataset.value === state.panel;
+				tab.setAttribute('aria-selected', String(on));
+				tab.tabIndex = on ? 0 : -1;
+			});
+			count.textContent = String(openRequests(state));
+			count.hidden = openRequests(state) === 0;
+			const table = panel.querySelector('.demo-scroll');
+			if (table && state.changed) table.scrollTop = table.scrollHeight;
+			// 다시 그리면 초점을 잃으므로 같은 자리로, 그 버튼이 사라졌으면 남은 첫 조작으로 돌려놓습니다.
+			if (key) {
+				const same = panel.querySelector(`[data-key="${CSS.escape(key)}"]:not(:disabled)`);
+				const next = same ?? panel.querySelector('button:not(:disabled), select');
+				(next ?? tabs.find((tab) => tab.tabIndex === 0)).focus({ preventScroll: true });
+			}
+		}
+
+		function run(action, value) {
+			const before = state.log.length;
+			act(state, data, action, value);
+			draw();
+			if (state.log.length > before) live.textContent = state.log[0].text;
+		}
+
+		root.addEventListener('click', (event) => {
+			const target = event.target.closest('[data-act]');
+			if (target) run(target.dataset.act, target.dataset.value);
+		});
+		root.addEventListener('submit', (event) => {
+			event.preventDefault();
+			run('add');
+		});
+		root.addEventListener('input', (event) => {
+			const { draft } = event.target.dataset;
+			if (draft) state.draft[draft] = event.target.value;
+			else if ('reason' in event.target.dataset) state.reason = Number(event.target.value);
+		});
+		root.querySelector('[role="tablist"]').addEventListener('keydown', (event) => {
+			const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+			if (!step) return;
+			event.preventDefault();
+			const next = (PANELS.indexOf(state.panel) + step + PANELS.length) % PANELS.length;
+			run('panel', PANELS[next]);
+			tabs[next].focus();
+		});
+	}
+</script>
+
+<style is:global>
+	/* 자바스크립트가 그려 넣는 요소에도 걸려야 해서 전역입니다. 이름은 모두 demo- 로 시작합니다. */
+	.demo {
+		margin: 0;
+	}
+	.demo-window {
+		--demo-radius: 0.5rem;
+		overflow: hidden;
+		background-color: var(--theme-bg);
+		color: var(--theme-on-bg);
+		border: 1px solid var(--theme-border);
+		border-radius: 0.875rem;
+		box-shadow: 0 1.5rem 3rem -1.75rem rgb(10 40 20 / 0.4);
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+	}
+	.demo-window p,
+	.demo-window h3,
+	.demo-window dl,
+	.demo-window dd {
+		margin: 0;
+	}
+	.demo-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 3rem;
+		padding: 0 1rem 0 1.25rem;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.demo-bar__name strong {
+		margin-right: 0.35rem;
+	}
+	.demo-reset {
+		min-height: 2.75rem;
+		padding: 0 0.25rem;
+		border: 0;
+		background: none;
+		color: var(--theme-muted);
+		font: inherit;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.demo-reset:hover {
+		color: var(--theme-on-bg);
+		text-decoration: underline;
+	}
+	.demo-body {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		/* 화면을 바꿔도 창 높이가 흔들리지 않게 가장 긴 화면에 맞춥니다. */
+		min-height: 24.5rem;
+	}
+	.demo-menu {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.75rem;
+		border-right: 1px solid var(--theme-border);
+	}
+	.demo-menu button {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem;
+		min-height: 2.75rem;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: var(--demo-radius);
+		background: none;
+		color: var(--theme-muted);
+		font: inherit;
+		text-align: left;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.demo-menu button:hover {
+		color: var(--theme-on-bg);
+	}
+	.demo-menu button[aria-selected='true'] {
+		background-color: var(--theme-surface-2);
+		color: var(--theme-on-surface-2);
+		font-weight: 700;
+	}
+	.demo-count {
+		min-width: 1.4rem;
+		padding: 0 0.35rem;
+		border-radius: 1rem;
+		background-color: var(--theme-badge-soon-bg);
+		color: var(--theme-badge-soon-on);
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-align: center;
+	}
+	.demo-count[hidden] {
+		display: none;
+	}
+	.demo-panel {
+		min-width: 0;
+		padding: 1.25rem;
+	}
+
+	.demo-entry {
+		display: grid;
+		grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+	.demo-form,
+	.demo-close {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.5rem;
+	}
+	.demo-form label {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	.demo-form .demo-form__qty {
+		flex: 0 0 4.75rem;
+	}
+	.demo-window label span {
+		display: block;
+		margin-bottom: 0.2rem;
+		color: var(--theme-muted);
+	}
+	.demo-window select,
+	.demo-window input {
+		width: 100%;
+		height: 2.75rem;
+		padding: 0 0.6rem;
+		border: 1px solid var(--theme-border);
+		border-radius: var(--demo-radius);
+		background-color: var(--theme-bg);
+		color: inherit;
+		/* 16px 보다 작으면 아이폰이 화면을 확대합니다. */
+		font: inherit;
+		font-size: 1rem;
+	}
+	.demo-btn {
+		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 1px solid var(--theme-border);
+		border-radius: var(--demo-radius);
+		background-color: var(--theme-bg);
+		color: var(--theme-on-bg);
+		font: inherit;
+		font-weight: 700;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.demo-btn:hover {
+		border-color: var(--theme-muted);
+	}
+	.demo-btn.is-main {
+		border-color: var(--theme-primary);
+		background-color: var(--theme-primary);
+		color: var(--theme-on-primary);
+	}
+	.demo-btn.is-main:hover {
+		background-color: var(--theme-primary-hover);
+	}
+	.demo-btn:disabled {
+		border-color: var(--theme-border);
+		background-color: var(--theme-surface-1);
+		color: var(--theme-muted);
+		cursor: not-allowed;
+	}
+	.demo-scroll {
+		max-height: 15.5rem;
+		margin-top: 1rem;
+		overflow-y: auto;
+	}
+	.demo-table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+	.demo-table th,
+	.demo-table td {
+		padding: 0.6rem 0.5rem;
+		border-bottom: 1px solid var(--theme-border);
+		text-align: left;
+	}
+	.demo-table th {
+		position: sticky;
+		top: 0;
+		background-color: var(--theme-bg);
+		color: var(--theme-muted);
+		font-weight: 500;
+	}
+	.demo-table .num,
+	.demo-window dd {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.demo-papers {
+		display: grid;
+		align-content: start;
+		gap: 0.75rem;
+	}
+	.demo-paper {
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--theme-border);
+		background-color: var(--theme-bg);
+	}
+	.demo-paper h3 {
+		padding-bottom: 0.45rem;
+		border-bottom: 2px solid var(--theme-on-bg);
+		font-size: 1rem;
+		font-weight: 700;
+	}
+	.demo-paper small {
+		margin-left: 0.25rem;
+		color: var(--theme-muted);
+		font-size: 0.85em;
+		font-weight: 400;
+	}
+	.demo-paper dl > div {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.35rem 0.25rem;
+	}
+	.demo-paper__sum {
+		border-top: 1px solid var(--theme-border);
+		font-weight: 700;
+	}
+	.is-changed {
+		animation: demo-changed 1.6s ease-out;
+	}
+	@keyframes demo-changed {
+		from {
+			background-color: var(--theme-surface-2);
+		}
+	}
+
+	.demo-list,
+	.demo-log {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.demo-list li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 13rem;
+		align-items: center;
+		gap: 1rem;
+		min-height: 4.75rem;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.demo-list__text strong {
+		display: block;
+		font-size: 1rem;
+	}
+	.demo-list__text span {
+		color: var(--theme-muted);
+	}
+	.demo-list__actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 0.5rem;
+	}
+	.demo-state {
+		padding: 0.1rem 0.6rem;
+		border-radius: 1rem;
+		background-color: var(--theme-badge-soon-bg);
+		color: var(--theme-badge-soon-on);
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	.demo-state.is-approved {
+		background-color: var(--theme-badge-live-bg);
+		color: var(--theme-badge-live-on);
+	}
+	.demo-state.is-returned {
+		background-color: var(--theme-badge-dev-bg);
+		color: var(--theme-badge-dev-on);
+	}
+
+	.demo-figures > div {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.8rem 0.25rem;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.demo-figures dd {
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+	.demo-note {
+		padding: 0.6rem 0;
+		color: var(--theme-muted);
+	}
+	.demo-figures + .demo-note {
+		margin-top: 0.75rem;
+	}
+	.demo-close label {
+		flex: 0 1 14rem;
+	}
+
+	.demo-log {
+		max-height: 22rem;
+		overflow-y: auto;
+	}
+	.demo-log li {
+		display: grid;
+		grid-template-columns: 3.25rem 5rem minmax(0, 1fr);
+		gap: 0.75rem;
+		padding: 0.7rem 0.25rem;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.demo-log time {
+		color: var(--theme-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.demo-log__who {
+		color: var(--theme-muted);
+	}
+
+	.demo-caption {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 2rem;
+		margin-top: 1rem;
+		font-size: var(--font-size-sm);
+	}
+
+	@media (max-width: 860px) {
+		.demo-body {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			min-height: 0;
+		}
+		.demo-menu {
+			flex-direction: row;
+			gap: 0;
+			padding: 0 0.25rem;
+			border-right: 0;
+			border-bottom: 1px solid var(--theme-border);
+		}
+		.demo-menu button {
+			flex: 1 1 auto;
+			justify-content: center;
+			gap: 0.25rem;
+			padding: 0 0.25rem;
+			border-radius: 0;
+		}
+		.demo-menu button[aria-selected='true'] {
+			background: none;
+			color: var(--theme-on-bg);
+			box-shadow: inset 0 -2px 0 var(--theme-on-bg);
+		}
+		.demo-panel {
+			padding: 1rem;
+		}
+	}
+	@media (max-width: 720px) {
+		.demo-entry {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.demo-list li {
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 0.5rem 1rem;
+			padding: 0.9rem 0;
+		}
+		.demo-list__actions {
+			grid-column: 1 / -1;
+			justify-content: flex-start;
+		}
+		.demo-list__actions:empty {
+			display: none;
+		}
+		.demo-log li {
+			grid-template-columns: 3rem minmax(0, 1fr);
+			gap: 0.1rem 0.75rem;
+		}
+		.demo-log li span:last-child {
+			grid-column: 2;
+		}
+	}
+	@media (max-width: 480px) {
+		.demo-form {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: end;
+		}
+		.demo-table th,
+		.demo-table td {
+			padding-inline: 0.2rem;
+		}
+		.demo-count {
+			min-width: 1.2rem;
+			padding: 0 0.2rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.is-changed {
+			animation: none;
+			background-color: var(--theme-surface-2);
+		}
+	}
+</style>

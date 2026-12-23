@@ -1,5 +1,4 @@
 ---
-import { siteDescription } from '../../lib/site-meta.js';
 import Container from './Container.astro';
 import Logo from '../Logo.astro';
 import settings from '../../config/settings.js';
@@ -9,6 +8,7 @@ import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js'
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+const systemsHref = localizePath('/systems', lang);
 ---
 
 <footer>
@@ -16,11 +16,20 @@ const year = new Date().getFullYear();
 		<div class="footer__grid">
 			<div class="footer__brand">
 				<Logo />
-				<p class="footer__tagline">{siteDescription(lang)}</p>
+				<p class="footer__tagline">{t('site.descriptionLead')}</p>
 			</div>
 
 			<div>
-				<p class="footer__heading">{t('footer.services')}</p>
+				<p class="footer__heading">{t('footer.systems')}</p>
+				<ul class="footer__list">
+					<li><a href={`${systemsHref}#scope`}>{t('footer.scope')}</a></li>
+					<li><a href={`${systemsHref}#cases`}>{t('nav.cases')}</a></li>
+					<li><a href={`${systemsHref}#process`}>{t('footer.process')}</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<p class="footer__heading">{t('footer.programs')}</p>
 				<ul class="footer__list">
 					{
 						services.map((service) => (
@@ -31,19 +40,7 @@ const year = new Date().getFullYear();
 							</li>
 						))
 					}
-				</ul>
-			</div>
-
-			<div>
-				<p class="footer__heading">{t('footer.links')}</p>
-				<ul class="footer__list">
-					<li><a href={localizePath('/', lang)}>{t('nav.home')}</a></li>
 					<li><a href={localizePath('/bible-onair/privacy', lang)}>{t('footer.privacy')}</a></li>
-					<li>
-						<a href={settings.github} target="_blank" rel="noopener noreferrer">
-							{t('footer.github')}
-						</a>
-					</li>
 				</ul>
 			</div>
 
@@ -51,6 +48,11 @@ const year = new Date().getFullYear();
 				<p class="footer__heading">{t('footer.contact')}</p>
 				<ul class="footer__list">
 					<li><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail}</a></li>
+					<li>
+						<a href={settings.github} target="_blank" rel="noopener noreferrer">
+							{t('footer.github')}
+						</a>
+					</li>
 				</ul>
 			</div>
 		</div>

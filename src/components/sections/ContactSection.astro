@@ -11,6 +11,7 @@ const mailto = `mailto:${settings.contactEmail}`;
 const thanksUrl = new URL(localizePath('/contact/thanks', lang), settings.url).href;
 
 const topics = [
+	t('contact.topicSystem'),
 	t('contact.topicUsage'),
 	t('contact.topicBug'),
 	t('contact.topicFeature'),
@@ -64,11 +65,28 @@ const topics = [
 					</div>
 				</div>
 
+				<div class="contact__row">
 				<div class="contact__field">
-					<label for="contactTopic">{t('contact.topicLabel')}</label>
-					<select id="contactTopic" name="문의 유형">
+					<label for="contactCompany">{t('contact.companyLabel')}</label>
+					<input
+						id="contactCompany"
+						name="회사"
+						type="text"
+						autocomplete="organization"
+						placeholder={t('contact.companyPlaceholder')}
+					/>
+				</div>
+
+				<div class="contact__field">
+					<label for="contactTopic">
+						{t('contact.topicLabel')}
+						<span class="contact__required">{t('contact.required')}</span>
+					</label>
+					<select id="contactTopic" name="문의 유형" required>
+						<option value="">{t('contact.topicPlaceholder')}</option>
 						{topics.map((topic) => <option value={topic}>{topic}</option>)}
 					</select>
+				</div>
 				</div>
 
 				<div class="contact__field">
@@ -149,6 +167,7 @@ const topics = [
 	.contact__field select,
 	.contact__field textarea {
 		width: 100%;
+		min-height: 3.1rem;
 		padding: 0.7rem 0.9rem;
 		background-color: var(--theme-bg);
 		color: var(--theme-on-bg);

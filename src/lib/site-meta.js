@@ -21,12 +21,14 @@ function text(lang, key) {
 	return typeof value === 'string' ? value : '';
 }
 
-/** 검색 결과와 푸터에 함께 쓰이는 한 줄. 예: "Bible OnAir — 예배용 성경 구절 프롬프터, 두잇! — …" */
+/** 검색 결과에 쓰이는 설명. 회사를 설명하는 한 문장 뒤에 프로그램 목록을 붙입니다. */
 export function siteDescription(lang) {
 	const template = text(lang, 'site.descriptionItem') || '{name} — {tagline}';
 	const join = text(lang, 'site.descriptionJoin') || ', ';
 	// 꼬리말은 선택입니다. content/ui.yml 에서 비우거나 지우면 서비스 나열로 끝납니다.
 	const tail = text(lang, 'site.descriptionTail').trim();
+
+	const lead = text(lang, 'site.descriptionLead').trim();
 
 	const items = services
 		.map((service) => service[lang])
@@ -37,8 +39,6 @@ export function siteDescription(lang) {
 				.replace('{tagline}', content.metaTagline ?? content.tagline)
 		);
 
-	if (items.length === 0) return tail;
-
-	const sentence = `${items.join(join)}.`;
-	return tail ? `${sentence} ${tail}` : sentence;
+	const list = items.length > 0 ? `${items.join(join)}.` : '';
+	return [lead, list, tail].filter(Boolean).join(' ');
 }

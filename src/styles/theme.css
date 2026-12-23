@@ -33,7 +33,7 @@
 	--theme-badge-dev-on: #2a2a63;
 
 	/* Theme Shapes */
-	--theme-shape-radius: clamp(1rem, 2rem, 3rem);
+	--theme-shape-radius: 1rem;
 	--theme-shape-radius-sm: 0.75rem;
 	--theme-button-border-radius: 3rem;
 
@@ -41,7 +41,7 @@
 	--theme-transition: 0.2s ease-in-out;
 
 	/* Theme Layout */
-	--section-margin: 3rem;
+	--section-margin: clamp(4rem, 8vw, 6.5rem);
 	--theme-grid-gap: 1rem;
 	--container-max-width: 1200px;
 	--container-max-width-narrow: 860px;

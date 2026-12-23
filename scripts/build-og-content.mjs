@@ -1,16 +1,16 @@
 /**
  * 공유 카드가 읽을 문구 파일(scripts/og-content.js)을 만듭니다.
  *
- * 카드에만 쓰는 글자는 content/og.yml 에, 페이지와 겹치는 글자(서비스 한 줄
- * 소개 등)는 content/services/*.yml 에 있습니다. 여기서 둘을 합쳐 한 벌로
- * 만들어 두면, 문구를 한 곳에서만 고쳐도 카드가 따라옵니다.
+ * 글자는 content/og.yml 에, 홈 카드 속 예시 전산의 자료는 content/demo.yml 에
+ * 있습니다. 여기서 둘을 합쳐 한 벌로 만들어 두면, 문구를 한 곳에서만 고쳐도
+ * 카드가 따라옵니다.
  *
  * npm run build 가 자동으로 실행합니다.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { readContent, pickLocale } from '../src/content/load.js';
 import settings from '../src/config/settings.js';
-import { services } from '../src/config/services.js';
+import { initialState } from '../src/lib/demo.js';
 
 const og = readContent('og.yml');
 const LOCALES = settings.locales;
@@ -18,19 +18,32 @@ const LOCALES = settings.locales;
 
 const content = {};
 for (const lang of LOCALES) {
-	const service = (slug) => services.find((s) => s.slug === slug)[lang];
+	const demo = pickLocale(readContent('demo.yml'), lang);
+	const state = initialState(demo);
+	const name = (list, id) => list.find((entry) => entry.id === id).name;
+	const money = (row) =>
+		demo.money.replace(
+			'{n}',
+			(demo.items.find((item) => item.id === row.item).price * row.qty).toLocaleString('en-US')
+		);
 
 	content[lang] = {
 		eyebrow: og.eyebrow,
 		home: {
 			headline: pickLocale(og.home.headline, lang),
 			foot: pickLocale(og.home.foot, lang),
-			// 카드 안 상자는 서비스 목록 순서를 따릅니다.
-			cards: services.map((s) => ({
-				name: service(s.slug).name,
-				tagline: service(s.slug).metaTagline ?? service(s.slug).tagline,
-				note: pickLocale(og.home.notes[s.slug], lang),
-			})),
+			sub: pickLocale(og.home.sub, lang),
+			// 그림 속 예시 전산. 첫 화면과 같은 자료(content/demo.yml)를 씁니다.
+			demo: {
+				company: `${demo.company} ${demo.system}`,
+				menu: Object.values(demo.menu),
+				rows: state.rows.map((row) => ({
+					client: name(state.clients, row.client),
+					item: name(demo.items, row.item),
+					qty: row.qty,
+					amount: money(row),
+				})),
+			},
 		},
 		services: Object.fromEntries(
 			Object.entries(og.services).map(([slug, card]) => [
@@ -47,7 +60,7 @@ for (const lang of LOCALES) {
 }
 
 const banner = `/* 자동 생성 파일입니다. 고치지 마세요.
-   문구는 content/og.yml 과 content/services/*.yml 에 있고,
+   문구는 content/og.yml 과 content/demo.yml 에 있고,
    npm run build 가 이 파일을 다시 만듭니다. */\n`;
 
 writeFileSync('scripts/og-content.js', `${banner}window.OG = ${JSON.stringify(content, null, '\t')};\n`, 'utf8');

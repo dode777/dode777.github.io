@@ -1,0 +1,129 @@
+---
+import Page from '../../layouts/Page.astro';
+import Container from '../core/Container.astro';
+import Button from '../buttons/Button.astro';
+import Section from '../sections/Section.astro';
+import CaseList from '../sections/CaseList.astro';
+import StepsSection from '../sections/StepsSection.astro';
+import FaqSection from '../sections/FaqSection.astro';
+import settings from '../../config/settings.js';
+import { systems } from '../../config/systems.js';
+import { getLangFromUrl, useTranslations, contactHref } from '../../i18n/ui.js';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const content = systems[lang];
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: content.title,
+	description: content.metaDescription,
+	serviceType: content.title,
+	url: new URL(`${Astro.url.pathname.replace(/\/$/, '')}/`, settings.url).href,
+	provider: { '@type': 'Organization', name: settings.brand, url: settings.url },
+};
+---
+
+<Page fullTitle={content.metaTitle} description={content.metaDescription}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(serviceSchema)}
+	/>
+
+	<section class="intro">
+		<Container>
+			<h1>{content.title}</h1>
+			<p class="intro__lede">{content.lede}</p>
+			<Button href={contactHref(Astro.url.pathname, lang)} large>{t('home.ctaContact')}</Button>
+		</Container>
+	</section>
+
+	<Section title={content.scope.title} id="scope" narrow={false}>
+		<div class="scope">
+			{
+				content.scope.groups.map((group) => (
+					<div class="scope__row">
+						<h3>{group.name}</h3>
+						<p>{group.body}</p>
+						<ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+					</div>
+				))
+			}
+		</div>
+	</Section>
+
+	<Section title={content.cases.title} lede={content.cases.note} id="cases" narrow={false}>
+		<CaseList items={content.cases.items} />
+	</Section>
+
+	<Section title={content.process.title} id="process" narrow={false} aside>
+		<StepsSection steps={content.process.steps} />
+	</Section>
+
+	<Section title={content.faq.title} id="faq" narrow={false} aside>
+		<FaqSection faq={content.faq.items} />
+		<p class="ask">
+			<Button href={contactHref(Astro.url.pathname, lang)} large>{t('home.ctaContact')}</Button>
+		</p>
+	</Section>
+</Page>
+
+<style>
+	.intro {
+		padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+		background-color: var(--theme-surface-2);
+		color: var(--theme-on-surface-2);
+	}
+	.intro__lede {
+		margin-bottom: 1.75rem;
+		max-width: 46ch;
+		font-size: var(--font-size-md);
+	}
+	.scope {
+		border-top: 2px solid var(--theme-on-bg);
+	}
+	.scope__row {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: 0.5rem 2.5rem;
+		padding: 1.5rem 0;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.scope__row h3 {
+		margin: 0;
+		font-size: var(--font-size-md);
+		font-weight: 700;
+	}
+	.scope__row p {
+		margin: 0;
+		max-width: 40ch;
+	}
+	.scope__row ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		color: var(--theme-muted);
+	}
+	.ask {
+		margin: 2rem 0 0 0;
+	}
+	@media (max-width: 860px) {
+		.scope__row {
+			grid-template-columns: 8rem minmax(0, 1fr);
+		}
+		.scope__row ul {
+			grid-column: 2;
+		}
+	}
+	@media (max-width: 520px) {
+		.scope__row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.scope__row ul {
+			grid-column: 1;
+		}
+	}
+</style>

@@ -33,7 +33,7 @@ const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').
 
 <Container narrow>
 	<section class="service-hero">
-		<a class="service-hero__back" href={localizePath('/', lang)}>
+		<a class="service-hero__back" href={`${localizePath('/', lang)}#programs`}>
 			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" /></svg>
 			{t('detail.backToHome')}
 		</a>

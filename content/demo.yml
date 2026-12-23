@@ -1,0 +1,226 @@
+# 첫 화면에 있는 "예시 전산"의 문구와 자료입니다.
+#
+#   · 전부 지어낸 회사와 자료입니다. 실제 고객사의 이름·품목·금액을 넣지 마세요.
+#   · 이름(id, price 같은 왼쪽 이름)은 화면 코드가 찾는 이름이라 바꾸면 안 됩니다.
+#   · {n} {name} 처럼 중괄호로 감싼 자리는 값이 채워 넣어지는 곳입니다.
+
+notice:
+  ko: 가상의 회사로 만든 예시입니다. 납품을 추가하거나 신청을 승인해 보세요.
+  en: A working example for a fictional company. Add a delivery or approve a request.
+privacy:
+  ko: 고객사의 실제 화면과 자료는 공개하지 않습니다.
+  en: Real client screens and data are never published.
+label:
+  ko: 예시 전산
+  en: Example system
+company:
+  ko: 예시상사
+  en: Example Trading
+system:
+  ko: 납품 관리
+  en: Deliveries
+reset:
+  ko: 처음 상태로
+  en: Start over
+
+menu:
+  entry:
+    ko: 오늘 입력
+    en: Entry
+  requests:
+    ko: 신청 승인
+    en: Requests
+  closing:
+    ko: 월 마감
+    en: Closing
+  log:
+    ko: 작업 이력
+    en: History
+
+entry:
+  client:
+    ko: 거래처
+    en: Client
+  item:
+    ko: 품목
+    en: Item
+  qty:
+    ko: 수량
+    en: Qty
+  amount:
+    ko: 금액
+    en: Amount
+  add:
+    ko: 추가
+    en: Add
+  locked:
+    ko: 마감한 달입니다. 월 마감에서 다시 열면 입력할 수 있습니다.
+    en: This month is closed. Reopen it under Closing to add entries.
+  daily:
+    ko: 납품 일보
+    en: Daily report
+  statement:
+    ko: 거래명세서
+    en: Statements
+  count:
+    ko: 건수
+    en: Entries
+  boxes:
+    ko: 상자
+    en: Boxes
+  total:
+    ko: 합계
+    en: Total
+  month:
+    ko: 이번 달 누계
+    en: This month
+
+requests:
+  waiting:
+    ko: 검토 대기
+    en: Waiting
+  returned:
+    ko: 보완 요청
+    en: Returned
+  approved:
+    ko: 승인
+    en: Approved
+  approve:
+    ko: 승인
+    en: Approve
+  return:
+    ko: 보완 요청
+    en: Return
+  undo:
+    ko: 되돌리기
+    en: Undo
+
+closing:
+  entries:
+    ko: 이번 달 납품
+    en: Deliveries this month
+  open:
+    ko: 처리하지 않은 신청
+    en: Open requests
+  amount:
+    ko: 청구 금액
+    en: Amount to invoice
+  close:
+    ko: 마감하기
+    en: Close month
+  blocked:
+    ko: 처리하지 않은 신청이 있어 마감할 수 없습니다.
+    en: Handle the open requests before closing.
+  ready:
+    ko: 마감할 수 있습니다. 마감하면 입력이 잠깁니다.
+    en: Ready to close. Closing locks data entry.
+  done:
+    ko: 마감했습니다. 다시 열면 사유가 작업 이력에 남습니다.
+    en: Closed. Reopening leaves the reason in the history.
+  reason:
+    ko: 다시 여는 사유
+    en: Reason for reopening
+  reasons:
+    - ko: 수량 정정
+      en: Quantity correction
+    - ko: 누락 건 추가
+      en: Missing entry
+  reopen:
+    ko: 다시 열기
+    en: Reopen
+
+# 작업 이력에 남는 문장
+log:
+  add:
+    ko: '{client} {item} {n}상자 추가'
+    en: 'Added {client}, {item}, {n} boxes'
+  approve:
+    ko: '{name} 승인'
+    en: 'Approved: {name}'
+  return:
+    ko: '{name} 보완 요청'
+    en: 'Returned: {name}'
+  undo:
+    ko: '{name} 처리 되돌림'
+    en: 'Undone: {name}'
+  close:
+    ko: 이번 달 마감
+    en: Closed the month
+  reopen:
+    ko: '마감 다시 열기, 사유: {name}'
+    en: 'Reopened the month: {name}'
+
+roles:
+  office:
+    ko: 관리 담당
+    en: Office
+  field:
+    ko: 납품 담당
+    en: Driver
+
+money:
+  ko: '{n}원'
+  en: '₩{n}'
+
+# ── 지어낸 자료. base 는 오늘 이전까지의 이번 달 금액, baseCount 는 건수입니다.
+baseCount: 41
+clients:
+  - id: a
+    name:
+      ko: 가나상회
+      en: Alpha Store
+    base: 4120000
+  - id: b
+    name:
+      ko: 다라마트
+      en: Beta Mart
+    base: 6830000
+  - id: c
+    name:
+      ko: 바사식품
+      en: Gamma Foods
+    base: 2975000
+# '거래처 등록' 신청을 승인하면 거래처 목록에 생깁니다.
+newClient:
+  id: d
+  name:
+    ko: 아자유통
+    en: Delta Retail
+  base: 0
+items:
+  - id: apple
+    name:
+      ko: 사과
+      en: Apples
+    price: 32000
+  - id: pear
+    name:
+      ko: 배
+      en: Pears
+    price: 38000
+  - id: citrus
+    name:
+      ko: 감귤
+      en: Citrus
+    price: 21000
+rows:
+  - { client: a, item: apple, qty: 12 }
+  - { client: b, item: citrus, qty: 20 }
+  - { client: c, item: pear, qty: 8 }
+# effect: addClient 는 새 거래처를 목록에 넣습니다.
+requestList:
+  - id: r1
+    effect: addClient
+    name:
+      ko: 거래처 등록
+      en: New client
+    detail:
+      ko: 아자유통, 다음 납품부터 거래
+      en: Delta Retail, from the next delivery
+  - id: r2
+    name:
+      ko: 차량 정비
+      en: Vehicle service
+    detail:
+      ko: 1호차 타이어 교체
+      en: New tyres for truck 1

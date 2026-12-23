@@ -94,6 +94,8 @@ walk(readContent('ui.yml'), 'ui.yml', '');
 
 // ── 공유 카드
 walk(readContent('og.yml'), 'og.yml', '');
+walk(readContent('systems.yml'), 'systems.yml', '');
+walk(readContent('demo.yml'), 'demo.yml', '');
 walk(readContent('legal/privacy-bible-onair.yml'), 'legal/privacy-bible-onair.yml', '');
 
 // ── 서비스

@@ -1,32 +1,60 @@
 ---
 import Container from '../core/Container.astro';
-import { getLangFromUrl, useTranslations } from '../../i18n/ui.js';
+import Button from '../buttons/Button.astro';
+import DemoSystem from '../demo/DemoSystem.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js';
 
-const t = useTranslations(getLangFromUrl(Astro.url));
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<Container>
-	<section class="hero">
-		<h1 class="hero__title">{t('home.title')}</h1>
-		<p class="hero__lede">{t('home.lede')}</p>
-	</section>
-</Container>
+<section class="hero">
+	<Container>
+		<div class="hero__head">
+			<h1 class="hero__title">{t('home.title')}</h1>
+			<div class="hero__side">
+				<p class="hero__lede">{t('home.lede')}</p>
+				<div class="hero__actions">
+					<Button href="#contact" large>{t('home.ctaContact')}</Button>
+					<Button href={localizePath('/systems', lang)} outlined large>{t('home.ctaSystems')}</Button>
+				</div>
+			</div>
+		</div>
+		<DemoSystem />
+	</Container>
+</section>
 
 <style>
 	.hero {
-		padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(2rem, 5vh, 3.5rem) 0;
-		max-width: 44rem;
+		padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem) 0;
+		/* 장부 용지의 연두색. 제목 아래로 창이 놓이는 바탕입니다. */
+		background-color: var(--theme-surface-2);
+		color: var(--theme-on-surface-2);
+	}
+	.hero__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		align-items: end;
+		gap: 1.5rem 3rem;
+		margin-bottom: clamp(2rem, 4vw, 3rem);
 	}
 	.hero__title {
-		margin-bottom: 1rem;
+		margin: 0;
 		font-size: var(--font-size-xxl);
+		white-space: pre-line;
 	}
 	.hero__lede {
-		margin: 0;
-		max-width: 50ch;
-		font-size: var(--font-size-md);
-		color: var(--theme-muted);
-		/* 문구에 넣어 둔 줄바꿈을 그대로 살립니다. */
-		white-space: pre-line;
+		margin-bottom: 1.25rem;
+		max-width: 44ch;
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+	@media (max-width: 860px) {
+		.hero__head {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 </style>
