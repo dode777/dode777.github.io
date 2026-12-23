@@ -28,11 +28,10 @@ for (const lang of LOCALES) {
 		);
 
 	content[lang] = {
-		eyebrow: og.eyebrow,
+		eyebrow: pickLocale(og.eyebrow, lang),
 		home: {
 			headline: pickLocale(og.home.headline, lang),
 			foot: pickLocale(og.home.foot, lang),
-			sub: pickLocale(og.home.sub, lang),
 			// 그림 속 예시 전산. 첫 화면과 같은 자료(content/demo.yml)를 씁니다.
 			demo: {
 				company: `${demo.company} ${demo.system}`,

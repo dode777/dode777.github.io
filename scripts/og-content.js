@@ -3,11 +3,10 @@
    npm run build 가 이 파일을 다시 만듭니다. */
 window.OG = {
 	"ko": {
-		"eyebrow": "ISO SERVICE",
+		"eyebrow": "이소컴퍼니",
 		"home": {
 			"headline": "업무에 맞춘\n전산을 구축합니다",
 			"foot": "isocompany.co.kr",
-			"sub": "입력 · 승인 · 정산 · 서류",
 			"demo": {
 				"company": "예시상사 납품 관리",
 				"menu": [
@@ -44,21 +43,14 @@ window.OG = {
 				"pillName": "Bible OnAir",
 				"pillTagline": "성경 구절 프롬프터",
 				"foot": "Windows 무료 · isocompany.co.kr"
-			},
-			"do-it": {
-				"headline": "손짓으로 챙기는\n하루 체크리스트",
-				"pillName": "두잇 Do-It",
-				"pillTagline": "할 일 · 복약 · 구독료",
-				"foot": "설치 없는 무료 웹앱 · isocompany.co.kr"
 			}
 		}
 	},
 	"en": {
-		"eyebrow": "ISO SERVICE",
+		"eyebrow": "ISO Company",
 		"home": {
 			"headline": "Systems built\nto fit your work",
 			"foot": "isocompany.co.kr",
-			"sub": "Entry · approvals · settlement · paperwork",
 			"demo": {
 				"company": "Example Trading Deliveries",
 				"menu": [
@@ -95,12 +87,6 @@ window.OG = {
 				"pillName": "Bible OnAir",
 				"pillTagline": "Scripture on the screen",
 				"foot": "Free for Windows · isocompany.co.kr"
-			},
-			"do-it": {
-				"headline": "A daily checklist\nyou run by touch",
-				"pillName": "Do-It",
-				"pillTagline": "To-dos · pills · bills",
-				"foot": "Free web app, no install · isocompany.co.kr"
 			}
 		}
 	}

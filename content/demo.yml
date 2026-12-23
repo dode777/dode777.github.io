@@ -4,12 +4,10 @@
 #   · 이름(id, price 같은 왼쪽 이름)은 화면 코드가 찾는 이름이라 바꾸면 안 됩니다.
 #   · {n} {name} 처럼 중괄호로 감싼 자리는 값이 채워 넣어지는 곳입니다.
 
-notice:
-  ko: 가상의 회사로 만든 예시입니다. 납품을 추가하거나 신청을 승인해 보세요.
-  en: A working example for a fictional company. Add a delivery or approve a request.
-privacy:
-  ko: 고객사의 실제 화면과 자료는 공개하지 않습니다.
-  en: Real client screens and data are never published.
+# 창 제목 옆 배지. 지어낸 화면임을 알립니다.
+badge:
+  ko: 예시
+  en: Example
 label:
   ko: 예시 전산
   en: Example system
@@ -54,8 +52,8 @@ entry:
     ko: 추가
     en: Add
   locked:
-    ko: 마감한 달입니다. 월 마감에서 다시 열면 입력할 수 있습니다.
-    en: This month is closed. Reopen it under Closing to add entries.
+    ko: 마감됨
+    en: Closed
   daily:
     ko: 납품 일보
     en: Daily report
@@ -100,7 +98,7 @@ closing:
     ko: 이번 달 납품
     en: Deliveries this month
   open:
-    ko: 처리하지 않은 신청
+    ko: 대기 중인 신청
     en: Open requests
   amount:
     ko: 청구 금액
@@ -108,15 +106,6 @@ closing:
   close:
     ko: 마감하기
     en: Close month
-  blocked:
-    ko: 처리하지 않은 신청이 있어 마감할 수 없습니다.
-    en: Handle the open requests before closing.
-  ready:
-    ko: 마감할 수 있습니다. 마감하면 입력이 잠깁니다.
-    en: Ready to close. Closing locks data entry.
-  done:
-    ko: 마감했습니다. 다시 열면 사유가 작업 이력에 남습니다.
-    en: Closed. Reopening leaves the reason in the history.
   reason:
     ko: 다시 여는 사유
     en: Reason for reopening
@@ -215,8 +204,8 @@ requestList:
       ko: 거래처 등록
       en: New client
     detail:
-      ko: 아자유통, 다음 납품부터 거래
-      en: Delta Retail, from the next delivery
+      ko: 아자유통
+      en: Delta Retail
   - id: r2
     name:
       ko: 차량 정비

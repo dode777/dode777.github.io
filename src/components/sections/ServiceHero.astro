@@ -2,7 +2,7 @@
 import Container from '../core/Container.astro';
 import StatusBadge from '../StatusBadge.astro';
 import DownloadButton from '../DownloadButton.astro';
-import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui.js';
 import { installerFileName } from '../../config/services.js';
 import { resolveReleases } from '../../lib/releases.js';
 
@@ -33,11 +33,6 @@ const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').
 
 <Container narrow>
 	<section class="service-hero">
-		<a class="service-hero__back" href={`${localizePath('/', lang)}#programs`}>
-			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" /></svg>
-			{t('detail.backToHome')}
-		</a>
-
 		<div class="service-hero__meta">
 			<StatusBadge status={service.status} />
 			{
@@ -81,22 +76,6 @@ const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').
 <style>
 	.service-hero {
 		padding: 2.5rem 0 clamp(2rem, 6vh, 4rem) 0;
-	}
-	.service-hero__back {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		margin-bottom: 2rem;
-		font-size: var(--font-size-sm);
-		color: var(--theme-muted);
-		text-decoration: none;
-	}
-	.service-hero__back:hover {
-		color: var(--theme-on-bg);
-	}
-	.service-hero__back svg {
-		width: 1rem;
-		height: 1rem;
 	}
 	.service-hero__meta {
 		margin-bottom: 1rem;

@@ -3,7 +3,7 @@ import Button from './buttons/Button.astro';
 import { installerDownloadUrl } from './../config/services.js';
 import { getLangFromUrl, useTranslations } from '../i18n/ui.js';
 
-const { service, large, compact, version } = Astro.props;
+const { service, large, version } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 
 const web = service.downloadKind === 'web';
@@ -16,7 +16,7 @@ const labelKey =
 		: web
 			? 'detail.openWeb'
 			: 'detail.downloadWindows';
-const label = compact ? t(web ? 'card.open' : 'card.download') : t(labelKey);
+const label = t(labelKey);
 ---
 
 {
@@ -39,6 +39,6 @@ const label = compact ? t(web ? 'card.open' : 'card.download') : t(labelKey);
 			{label}
 		</Button>
 	) : (
-		<Button disabled large={large}>{t('card.comingSoon')}</Button>
+		<Button disabled large={large}>{t('detail.comingSoon')}</Button>
 	)
 }

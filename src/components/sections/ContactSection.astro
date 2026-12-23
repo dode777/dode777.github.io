@@ -20,8 +20,6 @@ const topics = [
 ---
 
 <div class="contact">
-	<p class="contact__lede">{t('contact.lede')}</p>
-
 	{
 		endpoint && (
 			<form class="contact__form" action={endpoint} method="POST">
@@ -114,25 +112,14 @@ const topics = [
 	}
 
 	<div class="contact__fallback">
-		<p class="contact__fallback-lead">
-			{endpoint ? t('contact.mailFallbackLead') : t('contact.lede')}
-		</p>
 		<p class="contact__email">
 			<a href={mailto}>{settings.contactEmail}</a>
 		</p>
-		<Button href={mailto} outlined>{t('contact.mailFallbackCta')}</Button>
 	</div>
 </div>
 
 <style>
-	.contact__lede {
-		max-width: 56ch;
-		color: var(--theme-muted);
-		/* 문구에 넣어 둔 줄바꿈을 그대로 살립니다. */
-		white-space: pre-line;
-	}
 	.contact__form {
-		margin-top: 2rem;
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
@@ -215,13 +202,8 @@ const topics = [
 		padding-top: 1.75rem;
 		border-top: 1px solid var(--theme-border);
 	}
-	.contact__fallback-lead {
-		margin-bottom: 0.5rem;
-		font-size: var(--font-size-sm);
-		color: var(--theme-muted);
-	}
 	.contact__email {
-		margin-bottom: 1rem;
+		margin: 0;
 	}
 	.contact__email a {
 		font-size: var(--font-size-md);

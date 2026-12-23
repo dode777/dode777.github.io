@@ -8,7 +8,6 @@ import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js'
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
-const systemsHref = localizePath('/systems', lang);
 ---
 
 <footer>
@@ -16,20 +15,10 @@ const systemsHref = localizePath('/systems', lang);
 		<div class="footer__grid">
 			<div class="footer__brand">
 				<Logo />
-				<p class="footer__tagline">{t('site.descriptionLead')}</p>
 			</div>
 
 			<div>
-				<p class="footer__heading">{t('footer.systems')}</p>
-				<ul class="footer__list">
-					<li><a href={`${systemsHref}#scope`}>{t('footer.scope')}</a></li>
-					<li><a href={`${systemsHref}#cases`}>{t('nav.cases')}</a></li>
-					<li><a href={`${systemsHref}#process`}>{t('footer.process')}</a></li>
-				</ul>
-			</div>
-
-			<div>
-				<p class="footer__heading">{t('footer.programs')}</p>
+				<p class="footer__heading">{t('nav.others')}</p>
 				<ul class="footer__list">
 					{
 						services.map((service) => (
@@ -58,7 +47,7 @@ const systemsHref = localizePath('/systems', lang);
 		</div>
 
 		<div class="footer__bottom">
-			<p>&copy; {year} {settings.brand}</p>
+			<p>&copy; {year} {t('site.title')}</p>
 			<p class="footer__credit">
 				<a href="https://github.com/treefarmstudio/odyssey-theme" target="_blank" rel="noopener noreferrer">
 					{t('footer.builtWith')}
@@ -80,14 +69,8 @@ const systemsHref = localizePath('/systems', lang);
 	.footer__grid {
 		padding: 4rem 0 2rem 0;
 		display: grid;
-		grid-template-columns: 2fr 1fr 1fr 1.2fr;
+		grid-template-columns: 2fr 1fr 1fr;
 		gap: 2rem;
-	}
-	.footer__tagline {
-		margin-top: 1rem;
-		max-width: 32ch;
-		font-size: var(--font-size-sm);
-		color: var(--theme-muted);
 	}
 	.footer__heading {
 		margin-bottom: 0.75rem;

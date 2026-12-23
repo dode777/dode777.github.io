@@ -3,7 +3,6 @@ import { readServiceContent } from '../content/load.js';
 
 /* 서비스 문구는 content/services/<이름>.yml 에 있습니다. 여기에는 연결 설정만 둡니다. */
 const bibleOnAir = readServiceContent('bible-onair', settings.locales);
-const doIt = readServiceContent('do-it', settings.locales);
 
 /**
  * 프로그램 카탈로그.
@@ -90,18 +89,6 @@ export function installerDownloadUrl(version) {
 const BIBLE_ONAIR_VERSION = '1.1.0';
 
 
-/* ── Do-It ─────────────────────────────────────────────────────────────────
- * 설치 파일이 아니라 웹앱이라 downloadKind 가 'web' 입니다. 흐름은 Bible OnAir 와 같습니다:
- *   Do-It(비공개 소스) ─ Release 워크플로 ─▶ Do-It-Releases
- *     · Release v<버전> 에 latest.yml(version · releaseDate) — Bible OnAir 와 같은 형식
- *     · main 의 UPDATE-NOTES(.en).md — 직접 쓰는 릴리스 노트
- *     · gh-pages 브랜치 = 웹앱 본체 → DO_IT_APP_URL
- * 버전은 위 두 파일에서 자동으로 읽습니다. 게시된 버전이 없으면 "웹에서 열기" 버튼이 꺼집니다.
- */
-const DO_IT_RELEASES_REPO = 'https://github.com/dode777/Do-It-Releases';
-const DO_IT_RELEASES_RAW = 'https://raw.githubusercontent.com/dode777/Do-It-Releases/main';
-export const DO_IT_APP_URL = 'https://doit.isocompany.co.kr/';
-
 export const services = [
 	{
 		slug: 'bible-onair',
@@ -132,42 +119,6 @@ export const services = [
 		],
 		ko: bibleOnAir.ko,
 		en: bibleOnAir.en,
-	},
-	{
-		slug: 'do-it',
-		status: 'live',
-		downloadKind: 'web',
-		downloadUrl: DO_IT_APP_URL,
-		/* 웹앱은 게시된 버전이 있을 때 자동으로 켜집니다 (DownloadButton). */
-		downloadReady: false,
-		releaseSource: {
-			notes: {
-				ko: `${DO_IT_RELEASES_RAW}/UPDATE-NOTES.md`,
-				en: `${DO_IT_RELEASES_RAW}/UPDATE-NOTES.en.md`,
-			},
-			metaUrl: (version) => `${DO_IT_RELEASES_REPO}/releases/download/v${version}/latest.yml`,
-		},
-		schema: {
-			type: 'WebApplication',
-			category: 'LifestyleApplication',
-			operatingSystem: 'iOS, Android',
-		},
-		/* 휴대폰 세로 화면 (390x844 @2x). */
-		screenshotLayout: 'phone',
-		/* 사진이 많아 세로로 길어지지 않게 옆으로 넘기는 캐러셀로 보여줍니다(ShotCarousel.astro). */
-		screenshotCarousel: true,
-		/* 링크 공유 미리보기 그림(1200x630). 없으면 사이트 기본 그림(Bible OnAir)이 나간다. 원본: scripts/og-do-it.html */
-		ogImage: { ko: '/assets/og/og-do-it.png', en: '/assets/og/og-do-it-en.png' },
-		screenshots: [
-			{ src: '/assets/screenshots/do-it-feed.png', width: 780, height: 1688 },
-			{ src: '/assets/screenshots/do-it-done.png', width: 780, height: 1688 },
-			{ src: '/assets/screenshots/do-it-add.png', width: 780, height: 1688 },
-			{ src: '/assets/screenshots/do-it-summary.png', width: 780, height: 1688 },
-			{ src: '/assets/screenshots/do-it-list.png', width: 780, height: 1688 },
-			{ src: '/assets/screenshots/do-it-history.png', width: 780, height: 1688 },
-		],
-		ko: doIt.ko,
-		en: doIt.en,
 	},
 ];
 

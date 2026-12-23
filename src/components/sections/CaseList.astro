@@ -1,21 +1,22 @@
 ---
-/**
- * 구축 사례. 고객사 이름과 화면 대신 업종과 처리 과정만 보여줍니다.
- * brief 이면 첫 화면용으로 한 줄 요약만 냅니다.
- */
-const { items, brief } = Astro.props;
+/** 구축 사례. 고객사 이름 자리는 가린 막대와 자물쇠로 두고, 업종과 처리 과정만 보여줍니다. */
+import FlowSteps from './FlowSteps.astro';
+
+const { cases } = Astro.props;
 ---
 
-<div class:list={['cases', brief && 'cases--brief']}>
+<div class="cases">
 	{
-		items.map((item) => (
-			<article class="case" id={brief ? undefined : `case-${item.id}`}>
-				<p class="case__industry">{item.industry}</p>
+		cases.items.map((item) => (
+			<article class="case">
+				<p class="case__client">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+					<span class="case__bar" aria-hidden="true" />
+					<span class="visually-hidden">{cases.hidden}</span>
+					<span>{item.industry}</span>
+				</p>
 				<h3 class="case__name">{item.name}</h3>
-				<p class="case__body">{brief ? item.summary : item.body}</p>
-				<ol class="case__flow">
-					{item.flow.map((step) => <li>{step}</li>)}
-				</ol>
+				<FlowSteps steps={item.flow} />
 			</article>
 		))
 	}
@@ -25,63 +26,34 @@ const { items, brief } = Astro.props;
 	.cases {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-		gap: 2.5rem 3.5rem;
+		gap: 3rem 3.5rem;
 	}
 	.case {
-		display: flex;
-		flex-direction: column;
 		padding-top: 1.25rem;
 		border-top: 2px solid var(--theme-on-bg);
 	}
-	.case__industry {
-		margin-bottom: 0.25rem;
+	.case__client {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin-bottom: 0.5rem;
 		font-size: var(--font-size-sm);
 		color: var(--theme-muted);
 	}
+	.case__client svg {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+	}
+	.case__bar {
+		width: 4.5rem;
+		height: 0.95rem;
+		margin-right: 0.3rem;
+		background-color: var(--theme-on-bg);
+	}
 	.case__name {
-		margin-bottom: 0.6rem;
+		margin-bottom: 1.5rem;
 		font-size: var(--font-size-md);
 		font-weight: 700;
-	}
-	.case__body {
-		margin-bottom: 1.5rem;
-		max-width: 56ch;
-	}
-	.case__flow {
-		display: flex;
-		margin: auto 0 0 0;
-		padding: 0;
-		list-style: none;
-		font-size: var(--font-size-sm);
-		font-weight: 600;
-		line-height: 1.4;
-	}
-	/* 처리 과정을 한 줄로 잇습니다. 점과 선이 순서를 나타냅니다. */
-	.case__flow li {
-		position: relative;
-		flex: 1 1 0;
-		padding: 1.35rem 0.5rem 0 0;
-	}
-	.case__flow li::before {
-		content: '';
-		position: absolute;
-		top: 0.35rem;
-		left: 0;
-		right: 0;
-		border-top: 2px solid var(--theme-border);
-	}
-	.case__flow li:last-child::before {
-		display: none;
-	}
-	.case__flow li::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 0.8rem;
-		height: 0.8rem;
-		border: 2px solid var(--theme-on-bg);
-		border-radius: 50%;
-		background-color: var(--theme-surface-2);
 	}
 </style>

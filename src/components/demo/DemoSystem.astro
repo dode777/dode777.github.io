@@ -12,10 +12,10 @@ const data = pickLocale(readContent('demo.yml'), lang);
 const state = initialState(data);
 ---
 
-<figure class="demo" id="demo">
+<div class="demo" id="demo">
 	<div class="demo-window" data-demo role="group" aria-label={data.label}>
 		<div class="demo-bar">
-			<p class="demo-bar__name"><strong>{data.company}</strong> {data.system}</p>
+			<p class="demo-bar__name"><strong>{data.company}</strong> {data.system} <span class="demo-badge">{data.badge}</span></p>
 			<button type="button" class="demo-reset" data-act="reset" data-key="reset">{data.reset}</button>
 		</div>
 		<div class="demo-body">
@@ -49,11 +49,7 @@ const state = initialState(data);
 		<p class="visually-hidden" aria-live="polite" data-live></p>
 		<script type="application/json" is:inline data-source set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
 	</div>
-	<figcaption class="demo-caption">
-		<span>{data.notice}</span>
-		<span>{data.privacy}</span>
-	</figcaption>
-</figure>
+</div>
 
 <noscript>
 	<style is:inline>
@@ -159,6 +155,15 @@ const state = initialState(data);
 	}
 	.demo-bar__name strong {
 		margin-right: 0.35rem;
+	}
+	.demo-badge {
+		margin-left: 0.35rem;
+		padding: 0.1rem 0.55rem;
+		border: 1px solid var(--theme-border);
+		border-radius: 1rem;
+		color: var(--theme-muted);
+		font-size: 0.8rem;
+		white-space: nowrap;
 	}
 	.demo-reset {
 		min-height: 2.75rem;
@@ -287,6 +292,19 @@ const state = initialState(data);
 	}
 	.demo-btn.is-main:hover {
 		background-color: var(--theme-primary-hover);
+	}
+	/* 눌러 볼 수 있는 화면임을 글 대신 버튼으로 알립니다. 한 번 만지면 멈춥니다. */
+	.demo-btn.is-hint {
+		animation: demo-hint 1.8s ease-out 1s 4;
+	}
+	@keyframes demo-hint {
+		from {
+			box-shadow: 0 0 0 0 rgb(40 140 70 / 0.55);
+		}
+		60%,
+		to {
+			box-shadow: 0 0 0 0.75rem rgb(40 140 70 / 0);
+		}
 	}
 	.demo-btn:disabled {
 		border-color: var(--theme-border);
@@ -418,12 +436,35 @@ const state = initialState(data);
 		font-size: 1.15rem;
 		font-weight: 700;
 	}
-	.demo-note {
-		padding: 0.6rem 0;
-		color: var(--theme-muted);
+	.demo-figures .demo-btn {
+		min-height: 2.25rem;
+		margin: -0.4rem 0;
+		font-size: 1rem;
 	}
-	.demo-figures + .demo-note {
-		margin-top: 0.75rem;
+	.demo-btn.is-alert {
+		border-color: transparent;
+		background-color: var(--theme-badge-soon-bg);
+		color: var(--theme-badge-soon-on);
+	}
+	.demo-btn svg,
+	.demo-state svg {
+		width: 1em;
+		height: 1em;
+		margin-right: 0.35em;
+		vertical-align: -0.12em;
+	}
+	.demo-close {
+		margin-top: 1.25rem;
+	}
+	.demo-locked {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.demo-state.is-locked {
+		background-color: var(--theme-surface-1);
+		color: var(--theme-on-surface-1);
 	}
 	.demo-close label {
 		flex: 0 1 14rem;
@@ -446,15 +487,6 @@ const state = initialState(data);
 	}
 	.demo-log__who {
 		color: var(--theme-muted);
-	}
-
-	.demo-caption {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.25rem 2rem;
-		margin-top: 1rem;
-		font-size: var(--font-size-sm);
 	}
 
 	@media (max-width: 860px) {
@@ -526,6 +558,9 @@ const state = initialState(data);
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
+		.demo-btn.is-hint {
+			animation: none;
+		}
 		.is-changed {
 			animation: none;
 			background-color: var(--theme-surface-2);

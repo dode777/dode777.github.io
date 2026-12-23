@@ -45,9 +45,7 @@ export function stripLangFromPath(pathname) {
 	return trimmed === '' ? '/' : trimmed;
 }
 
-/** 문의 섹션은 홈에만 있습니다. 현재 위치에 따라 앵커 또는 홈 경로+앵커를 돌려줍니다. */
-export function contactHref(pathname, lang) {
-	return stripLangFromPath(pathname) === '/'
-		? '#contact'
-		: `${localizePath('/', lang)}#contact`;
+/** 구축 범위·문의 같은 구역은 홈에만 있습니다. 현재 위치에 따라 앵커 또는 홈 경로+앵커를 돌려줍니다. */
+export function sectionHref(id, pathname, lang) {
+	return stripLangFromPath(pathname) === '/' ? `#${id}` : `${localizePath('/', lang)}#${id}`;
 }

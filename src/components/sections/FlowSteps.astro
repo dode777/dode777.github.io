@@ -1,0 +1,73 @@
+---
+/** 순서를 점과 선으로 잇습니다. 구축 사례와 진행 순서가 함께 씁니다. */
+const { steps, large } = Astro.props;
+---
+
+<ol class:list={['flow', large && 'flow--large']}>
+	{steps.map((step) => <li>{step}</li>)}
+</ol>
+
+<style>
+	.flow {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	.flow li {
+		position: relative;
+		flex: 1 1 0;
+		padding: 1.35rem 0.5rem 0 0;
+	}
+	.flow li::before {
+		content: '';
+		position: absolute;
+		top: 0.35rem;
+		left: 0;
+		right: 0;
+		border-top: 2px solid var(--theme-border);
+	}
+	.flow li:last-child::before {
+		display: none;
+	}
+	.flow li::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 0.8rem;
+		height: 0.8rem;
+		border: 2px solid var(--theme-on-bg);
+		border-radius: 50%;
+		background-color: var(--theme-surface-2);
+	}
+	.flow--large {
+		font-size: var(--font-size-base);
+	}
+	/* 다섯 단계는 휴대폰에서 가로로 들어가지 않아 세로로 세웁니다. */
+	@media (max-width: 640px) {
+		.flow--large {
+			flex-direction: column;
+		}
+		.flow--large li {
+			padding: 0 0 1.5rem 1.75rem;
+		}
+		.flow--large li:last-child {
+			padding-bottom: 0;
+		}
+		.flow--large li::after {
+			top: 0.35rem;
+		}
+		.flow--large li::before {
+			top: 0.6rem;
+			bottom: -0.35rem;
+			left: 0.35rem;
+			right: auto;
+			border-top: 0;
+			border-left: 2px solid var(--theme-border);
+		}
+	}
+</style>

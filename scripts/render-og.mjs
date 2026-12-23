@@ -1,9 +1,8 @@
 /**
- * 링크 공유 카드 여섯 장을 다시 만듭니다.
+ * 링크 공유 카드 네 장을 다시 만듭니다.
  *
  *   scripts/og-home.html        -> public/assets/og/og-default(-en).png
  *   scripts/og-bible-onair.html -> public/assets/og/og-bible-onair(-en).png
- *   scripts/og-do-it.html       -> public/assets/og/og-do-it(-en).png
  *
  * 문구는 content/ 에서 옵니다. 먼저 `npm run build` 로 scripts/og-content.js 를
  * 갱신한 뒤 실행하세요. `npm run og` 가 두 가지를 순서대로 합니다.
@@ -17,7 +16,6 @@ import { resolve } from 'node:path';
 const CARDS = [
 	['scripts/og-home.html', 'og-default'],
 	['scripts/og-bible-onair.html', 'og-bible-onair'],
-	['scripts/og-do-it.html', 'og-do-it'],
 ];
 const SIZE = { width: 1200, height: 630 };
 

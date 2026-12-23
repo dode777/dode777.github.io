@@ -25,10 +25,8 @@
 				background: #cce6d0;
 			}
 			.copy { flex: 1 1 auto; min-width: 0; }
-			.eyebrow {
-				font-size: 26px; font-weight: 700; letter-spacing: 0.06em;
-				color: #14401c; text-transform: uppercase;
-			}
+			.eyebrow { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 700; color: #0b0b0b; }
+			.eyebrow svg { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); }
 			h1 {
 				margin: 18px 0 0;
 				font-family: 'Pretendard', sans-serif; font-weight: 800;
@@ -54,7 +52,7 @@
 	</head>
 	<body>
 		<div class="copy">
-			<p class="eyebrow" data-og="eyebrow"></p>
+			<p class="eyebrow"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="228" fill="#fff"/><g transform="translate(512 512) scale(1.12) translate(-512 -545)" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round"><path d="M200 410 Q470 530 840 390"/><path d="M270 470 Q540 570 805 445"/><path d="M185 495 Q500 465 790 580"/><path d="M285 625 Q585 615 835 475"/><path d="M225 545 Q500 665 775 575"/><path d="M345 670 Q530 725 705 630"/></g></svg><span data-og="eyebrow"></span></p>
 			<h1 data-og="services.bible-onair.headline"></h1>
 			<p class="product"><span data-og="services.bible-onair.pillName"></span> <span data-og="services.bible-onair.pillTagline"></span></p>
 			<p class="foot" data-og="services.bible-onair.foot"></p>

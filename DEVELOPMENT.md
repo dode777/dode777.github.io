@@ -34,7 +34,7 @@ content/ 을 고쳐 커밋
         ↓
   ① 문구 검사      한쪽 언어가 비었는지, 필요한 항목이 있는지
         ↓
-  ② 링크 공유 사진  content/ 의 문구로 여섯 장을 다시 만듦
+  ② 링크 공유 사진  content/ 의 문구로 네 장을 다시 만듦
         ↓
   ③ 사이트 빌드     docs/ 생성
         ↓
@@ -76,10 +76,8 @@ Actions 탭에서 손으로 실행하면 됩니다.
 
 | 경로 | 내용 |
 | --- | --- |
-| `/` | 전산 구축 소개 · 예시 전산 · 구축 사례 · 프로그램 · 문의 양식 |
-| `/systems` | 업무 전산 구축 — 구축 범위 · 사례 · 진행 순서 · FAQ |
-| `/bible-onair` | Bible OnAir 상세 |
-| `/do-it` | Do-It 상세 (웹앱 — "웹에서 열기"는 `doit.isocompany.co.kr`) |
+| `/` | 예시 전산 · 구축 범위 · 구축 사례 · 진행 순서 · 문의 양식 |
+| `/bible-onair` | Bible OnAir 상세 (메뉴의 「기타 서비스」) |
 | `/contact/thanks` | 문의 전송 완료 안내 |
 | `/en`, `/en/...` | 영문 페이지 |
 | `/404` | 없는 주소 |
@@ -92,12 +90,11 @@ Actions 탭에서 손으로 실행하면 됩니다.
 content/              ★ 화면에 보이는 글자는 전부 여기 (YAML)
   site.yml            브랜드 · 도메인 · 문의 메일
   ui.yml              첫 화면 · 버튼 · 문의 양식 · 푸터
-  systems.yml         업무 전산 구축 페이지 (사례는 첫 화면도 함께 씁니다)
+  systems.yml         구축 범위 · 구축 사례 · 진행 순서
   demo.yml            첫 화면 예시 전산의 문구와 지어낸 자료
   og.yml              링크 공유 사진의 글자
   services/
     bible-onair.yml   서비스별 소개 · 기능 · 사용 환경 · FAQ
-    do-it.yml
 src/
   content/load.js   content/ 를 읽어 화면 코드가 쓰는 모양으로 넘겨줍니다
   config/
@@ -123,11 +120,10 @@ scripts/
   track-downloads.mjs 릴리스 다운로드 수 수집 (Actions 에서 실행)
   og-home.html        사이트 기본 미리보기 이미지의 원본 (문구는 content/ 에서 읽습니다)
   og-bible-onair.html Bible OnAir 미리보기 이미지의 원본
-  og-do-it.html       Do-It 미리보기 이미지의 원본
-  og-content.js       위 세 원본이 읽는 문구 (자동 생성 · 고치지 마세요)
+  og-content.js       위 두 원본이 읽는 문구 (자동 생성 · 고치지 마세요)
   faq-smartscreen.html  FAQ 의 SmartScreen 경고창 그림 원본 (다시 그린 것 · 실제 캡처 아님)
   render-faq.mjs      위 그림 네 장을 다시 만듭니다 (npm run faq-images · 워크플로는 돌리지 않음)
-  render-og.mjs       링크 공유 사진 여섯 장을 다시 만듭니다 (npm run og)
+  render-og.mjs       링크 공유 사진 네 장을 다시 만듭니다 (npm run og)
   build-og-content.mjs  og-content.js 를 만듭니다 (npm run build 가 실행)
   check-content.mjs   content/ 검사 (npm run build 가 실행)
   alias-sitemap.mjs   빌드 후 sitemap-index.xml 을 sitemap.xml 로 한 벌 더 복사
@@ -146,7 +142,7 @@ data/
 | 첫 화면 · 버튼 · 문의 양식 · 푸터 | `content/ui.yml` |
 | 서비스 소개 · 기능 · 화면 설명 · 사용 환경 · FAQ | `content/services/<이름>.yml` |
 | 브랜드 표기 · 도메인 · 문의 메일 | `content/site.yml` |
-| 구축 범위 · 사례 · 진행 순서 · 전산 FAQ | `content/systems.yml` |
+| 구축 범위 · 사례 · 진행 순서 | `content/systems.yml` |
 | 첫 화면 예시 전산 | `content/demo.yml` |
 | 링크 공유 사진의 글자 | `content/og.yml` |
 
@@ -166,10 +162,9 @@ subName:
 | --- | --- |
 | `ui.yml` 의 `site.descriptionTail` | 사이트 설명이 서비스 나열로 끝납니다 |
 | 서비스의 `subName` | 제품명 아래 작은 이름 줄이 사라집니다 |
-| 서비스의 `summaryDetail` | 홈 카드의 부연 한 줄이 사라집니다 |
 | 서비스의 `releaseNote` | 릴리스 목록 위의 안내 한 줄이 사라집니다 |
 
-넷 다 줄째 지워도 같습니다. 목록은 `scripts/check-content.mjs` 의 `OPTIONAL` 에
+셋 다 줄째 지워도 같습니다. 목록은 `scripts/check-content.mjs` 의 `OPTIONAL` 에
 있으니, 자리를 늘리거나 줄일 때는 **거기와 YAML 주석을 함께** 고치세요.
 화면 쪽에도 빈 값일 때 태그가 남지 않도록 막아 두어야 합니다.
 
@@ -204,7 +199,7 @@ lede:
 알려줍니다(`npm run check:content` 로 따로 확인할 수도 있습니다).
 
 ```
-✗ content/services/do-it.yml
+✗ content/services/bible-onair.yml
   features[0].title — en 이 비어 있습니다
   faq — 항목이 없습니다
 
@@ -218,12 +213,17 @@ lede:
 
 **이 저장소는 공개입니다. 고객사의 이름·주소·화면·자료를 넣지 마세요.** 주석과 커밋 메시지도 공개됩니다.
 
-- 사례는 `content/systems.yml` 의 `cases.items` 에 **업종과 처리 과정만** 적습니다. 항목을 더하면 첫 화면과
-  `/systems` 양쪽에 나옵니다.
+- 사례는 `content/systems.yml` 의 `cases.items` 에 **업종과 처리 과정만** 적습니다. 고객사 이름은
+  가린 막대와 자물쇠로 표시됩니다.
 - 실제 화면 대신 첫 화면에 지어낸 회사의 작은 전산을 둡니다. 납품을 추가하면 서류의 숫자가 바뀌고, 신청을
   모두 승인해야 월 마감을 할 수 있으며, 모든 동작이 작업 이력에 남습니다.
 - 동작은 `src/lib/demo.js` 한 곳에 있고 빌드와 브라우저가 같은 `render` 를 씁니다. 입력한 값은 저장하거나
   보내지 않으며 새로고침하면 처음으로 돌아갑니다.
+
+### 로고
+
+둥지 모양은 관제 대시보드 저장소의 `web/public/favicon.svg` 와 같은 그림입니다. `src/components/Logo.astro`,
+`public/favicon.svg` · `favicon-32.png` · `apple-touch-icon.png`, `scripts/og-*.html` 이 함께 씁니다.
 
 ### 프로그램 추가
 
@@ -232,7 +232,7 @@ lede:
    (`slug` · `status` · 내려받기 방식 · 화면 그림 · 공유 그림 경로).
 3. `content/og.yml` 의 `services` 에 링크 공유 사진 문구를 더합니다. 그림은 저절로 다시 만들어집니다.
 
-목록 카드, 상세 페이지(`/<slug>`, `/en/<slug>`), 푸터 링크, 사이트맵, 사이트 설명은
+상세 페이지(`/<slug>`, `/en/<slug>`), 푸터 링크, 사이트맵, 사이트 설명은
 저절로 따라옵니다.
 
 ### 버전 올릴 때
@@ -240,20 +240,7 @@ lede:
 버전과 변경 내용은 릴리스 저장소의 `UPDATE-NOTES(.en).md` 와 `latest.yml` 에서 **자동으로** 읽습니다.
 이 저장소에서 손으로 적을 것은 없습니다. 릴리스를 올리면 `Rebuild site` 워크플로가 받아서 배포합니다.
 
-### Do-It (웹앱) 버전
-
-Do-It 은 설치 파일이 아니라 웹앱이라 `downloadKind: 'web'` 입니다. 버전·릴리스 목록은
-Bible OnAir 와 같은 방식으로 **자동으로** 읽습니다 — `services.js` 의 `releaseSource` 가 가리키는
-`Do-It-Releases` 의 `UPDATE-NOTES(.en).md` 와 Release 별 `latest.yml`(`version` · `releaseDate`).
-
-- 릴리스는 `Do-It` 저장소의 Release 워크플로가 올립니다. 이 저장소에서 버전을 손으로 적을 곳은 없습니다.
-- 릴리스 게시·노트 변경 시 **릴리스 저장소의 Notify homepage 워크플로**가 이 저장소의 Rebuild site 를 부릅니다
-  (Bible-OnAir-Releases · Do-It-Releases 둘 다. 각 저장소에 시크릿 `HOMEPAGE_DISPATCH_TOKEN` 필요).
-- 게시된 버전이 하나라도 있으면 "웹에서 열기"·"열기" 버튼과 버전 표시가 저절로 켜집니다.
-  첫 릴리스 뒤에는 `status` 를 `'dev'` 에서 `'live'` 로만 바꿔 주세요.
-- 버전별 설치 파일 링크는 없습니다(웹앱은 항상 최신).
-
-#### `releases` 는 평소에 쓰이지 않습니다
+### `releases` 는 평소에 쓰이지 않습니다
 
 `content/services/<이름>.yml` 의 `releases` 는 **릴리스 저장소를 못 읽었을 때만** 쓰는
 대비 목록입니다. 평소에는 릴리스 저장소의 `UPDATE-NOTES(.en).md` 를 읽으므로 이 값은
@@ -262,7 +249,6 @@ Bible OnAir 와 같은 방식으로 **자동으로** 읽습니다 — `services.
 | | 대비 목록에 적힌 것 | 화면에 나오는 것 |
 | --- | --- | --- |
 | Bible OnAir | 1.1.0 · 1.0.0 | 릴리스 저장소에서 읽은 최신 |
-| Do-It | 0.1.2 · 0.1.1 · 0.1.0 | 릴리스 저장소에서 읽은 최신 |
 
 이 값이 존재하는 이유는 하나입니다. 대비 목록이 비어 있는데 노트까지 못 읽으면 버전
 표시와 내려받기·열기 버튼이 통째로 사라진 페이지가 만들어지고, 재빌드는 사람 손을
@@ -341,12 +327,11 @@ Bible OnAir 의 SmartScreen 그림은 `scripts/faq-smartscreen.html` 을 고친 
 
 **사이트 설명은 손으로 적지 않습니다.** `src/lib/site-meta.js` 가 `services.js` 의 목록에서
 `{name} — {metaTagline}` 을 이어 붙이고 맨 앞에 회사 소개 한 문장(`site.descriptionLead`)을 둡니다.
-푸터에는 그 한 문장만 나옵니다.
 서비스를 넣거나 빼면 저절로 따라오므로, 문구가 옛날 목록으로 남는 일이 없습니다.
 잇는 방식만 바꾸고 싶으면 `ui.js` 의 `site.descriptionItem` · `descriptionJoin` · `descriptionTail`
 세 값을 고치면 됩니다.
 
-홈의 `<title>` 과 첫 화면 문구(`home.title` · `home.lede`)는 전산 구축을 설명합니다.
+홈의 `<title>` 과 첫 화면 문구(`home.title`)는 전산 구축을 설명합니다.
 프로그램 이름을 담지 않으므로 프로그램이 늘어도 고칠 필요가 없습니다.
 
 `canonical` · `hreflang` · 사이트맵은 모두 끝에 슬래시가 붙은 주소를 씁니다
@@ -361,9 +346,8 @@ Bible OnAir 의 SmartScreen 그림은 `scripts/faq-smartscreen.html` 을 고친 
 
 | 화면 | 그림 | 원본 |
 | --- | --- | --- |
-| 홈 · 전산 구축 · 404 · 문의 완료 | `og-default(-en).png` | `scripts/og-home.html` |
+| 홈 · 404 · 문의 완료 | `og-default(-en).png` | `scripts/og-home.html` |
 | Bible OnAir | `og-bible-onair(-en).png` | `scripts/og-bible-onair.html` |
-| Do-It | `og-do-it(-en).png` | `scripts/og-do-it.html` |
 
 그림의 글자는 `content/og.yml` 에 있고, 홈 그림 속 예시 전산은 `content/demo.yml` 의 자료로 그립니다.
 
@@ -380,7 +364,7 @@ CHROME_PATH=/path/to/chrome npm run og      # 경로를 직접 줄 때
 원본 HTML 을 브라우저로 열어 **1200x630** 으로 직접 캡처해도 됩니다. 주소 끝에 `#en` 을
 붙이면 영문판이 나옵니다.
 
-구조화 데이터는 모든 페이지에 `WebSite`, 홈에 `Organization`, `/systems` 에 `Service`, 프로그램 상세
+구조화 데이터는 모든 페이지에 `WebSite`, 홈에 `Organization`, 프로그램 상세
 페이지에 `SoftwareApplication` 이 들어갑니다. 버전과 내려받기 주소는 릴리스 목록과 같은 출처를 쓰므로 따로 손댈
 필요가 없습니다.
 

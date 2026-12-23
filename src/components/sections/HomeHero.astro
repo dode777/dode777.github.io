@@ -2,23 +2,16 @@
 import Container from '../core/Container.astro';
 import Button from '../buttons/Button.astro';
 import DemoSystem from '../demo/DemoSystem.astro';
-import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui.js';
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
 <section class="hero">
 	<Container>
 		<div class="hero__head">
 			<h1 class="hero__title">{t('home.title')}</h1>
-			<div class="hero__side">
-				<p class="hero__lede">{t('home.lede')}</p>
-				<div class="hero__actions">
-					<Button href="#contact" large>{t('home.ctaContact')}</Button>
-					<Button href={localizePath('/systems', lang)} outlined large>{t('home.ctaSystems')}</Button>
-				</div>
-			</div>
+			<Button href="#contact" large>{t('home.ctaContact')}</Button>
 		</div>
 		<DemoSystem />
 	</Container>
@@ -32,9 +25,10 @@ const t = useTranslations(lang);
 		color: var(--theme-on-surface-2);
 	}
 	.hero__head {
-		display: grid;
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		display: flex;
+		flex-wrap: wrap;
 		align-items: end;
+		justify-content: space-between;
 		gap: 1.5rem 3rem;
 		margin-bottom: clamp(2rem, 4vw, 3rem);
 	}
@@ -42,19 +36,5 @@ const t = useTranslations(lang);
 		margin: 0;
 		font-size: var(--font-size-xxl);
 		white-space: pre-line;
-	}
-	.hero__lede {
-		margin-bottom: 1.25rem;
-		max-width: 44ch;
-	}
-	.hero__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-	}
-	@media (max-width: 860px) {
-		.hero__head {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 </style>

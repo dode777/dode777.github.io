@@ -7,9 +7,11 @@
 #     (Actions 의 Rebuild site 워크플로).
 
 # 세 그림에 공통으로 들어가는 작은 머리글
-eyebrow: ISO SERVICE
+eyebrow:
+  ko: 이소컴퍼니
+  en: ISO Company
 
-# 홈·전산 구축·404·문의 완료가 쓰는 그림
+# 홈·404·문의 완료가 쓰는 그림
 # (오른쪽의 작은 예시 전산은 content/demo.yml 의 지어낸 자료로 그립니다)
 home:
   headline:
@@ -19,9 +21,6 @@ home:
     en: |-
       Systems built
       to fit your work
-  sub:
-    ko: 입력 · 승인 · 정산 · 서류
-    en: Entry · approvals · settlement · paperwork
   foot:
     ko: isocompany.co.kr
     en: isocompany.co.kr
@@ -45,20 +44,3 @@ services:
     foot:
       ko: Windows 무료 · isocompany.co.kr
       en: Free for Windows · isocompany.co.kr
-  do-it:
-    headline:
-      ko: |-
-        손짓으로 챙기는
-        하루 체크리스트
-      en: |-
-        A daily checklist
-        you run by touch
-    pillName:
-      ko: 두잇 Do-It
-      en: Do-It
-    pillTagline:
-      ko: 할 일 · 복약 · 구독료
-      en: To-dos · pills · bills
-    foot:
-      ko: 설치 없는 무료 웹앱 · isocompany.co.kr
-      en: Free web app, no install · isocompany.co.kr

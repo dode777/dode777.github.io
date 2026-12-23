@@ -4,24 +4,27 @@ import Logo from '../Logo.astro';
 import Button from '../buttons/Button.astro';
 import ThemeToggle from '../theme-switcher/ThemeToggle.astro';
 import LangToggle from '../LangToggle.astro';
+import { services } from '../../config/services.js';
 import {
 	getLangFromUrl,
 	useTranslations,
 	localizePath,
-	contactHref,
+	sectionHref,
 } from '../../i18n/ui.js';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const navItems = [
-	{ title: t('nav.systems'), href: localizePath('/systems', lang) },
-	{ title: t('nav.cases'), href: `${localizePath('/systems', lang)}#cases` },
-	{ title: t('nav.programs'), href: `${localizePath('/', lang)}#programs` },
+	{ title: t('nav.scope'), href: sectionHref('scope', Astro.url.pathname, lang) },
+	{ title: t('nav.cases'), href: sectionHref('cases', Astro.url.pathname, lang) },
+	{ title: t('nav.process'), href: sectionHref('process', Astro.url.pathname, lang) },
+	// 기타 서비스는 지금 하나뿐이라 바로 그 페이지로 갑니다.
+	{ title: t('nav.others'), href: localizePath(`/${services[0].slug}`, lang) },
 ];
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const contactLink = contactHref(Astro.url.pathname, lang);
+const contactLink = sectionHref('contact', Astro.url.pathname, lang);
 ---
 
 <header id="siteHeader">

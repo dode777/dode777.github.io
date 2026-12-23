@@ -2,24 +2,23 @@
 import Page from '../../layouts/Page.astro';
 import Section from '../sections/Section.astro';
 import HomeHero from '../sections/HomeHero.astro';
-import ChangeTable from '../sections/ChangeTable.astro';
 import CaseList from '../sections/CaseList.astro';
-import ServiceCard from '../cards/ServiceCard.astro';
+import FlowSteps from '../sections/FlowSteps.astro';
 import ContactSection from '../sections/ContactSection.astro';
 import settings from '../../config/settings.js';
-import { services } from '../../config/services.js';
 import { systems } from '../../config/systems.js';
-import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/ui.js';
+import { getLangFromUrl, useTranslations } from '../../i18n/ui.js';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const { cases } = systems[lang];
+const { scope, cases, process } = systems[lang];
 
 const organizationSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Organization',
-	name: settings.brand,
+	name: t('site.title'),
 	url: settings.url,
+	logo: new URL('/apple-touch-icon.png', settings.url).href,
 	email: settings.contactEmail,
 	description: t('site.descriptionLead'),
 };
@@ -35,26 +34,25 @@ const organizationSchema = {
 
 	<HomeHero />
 
-	<Section title={t('home.changeTitle')} id="change" narrow={false} aside>
-		<ChangeTable />
+	<Section title={scope.title} id="scope" narrow={false} aside>
+		<dl class="scope">
+			{
+				scope.groups.map((group) => (
+					<div>
+						<dt>{group.name}</dt>
+						{group.items.map((item) => <dd>{item}</dd>)}
+					</div>
+				))
+			}
+		</dl>
 	</Section>
 
 	<Section title={cases.title} id="cases" narrow={false}>
-		<CaseList items={cases.items} brief />
-		<p class="home-more">
-			<a href={`${localizePath('/systems', lang)}#cases`}>{t('home.casesMore')}</a>
-		</p>
+		<CaseList cases={cases} />
 	</Section>
 
-	<Section
-		title={t('home.programsTitle')}
-		lede={t('home.programsLede')}
-		id="programs"
-		narrow={false}
-	>
-		<div class="programs">
-			{services.map((service) => <ServiceCard service={service} />)}
-		</div>
+	<Section title={process.title} id="process" narrow={false}>
+		<FlowSteps steps={process.steps} large />
 	</Section>
 
 	<Section title={t('contact.title')} id="contact" surface narrow={false}>
@@ -63,16 +61,32 @@ const organizationSchema = {
 </Page>
 
 <style>
-	.home-more {
-		margin: 2rem 0 0 0;
+	.scope {
+		margin: 0;
+		border-top: 2px solid var(--theme-on-bg);
 	}
-	.home-more a {
-		font-weight: 700;
-		text-underline-offset: 0.25em;
-	}
-	.programs {
+	.scope > div {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-		gap: var(--theme-grid-gap);
+		grid-template-columns: 0.7fr repeat(3, 1fr);
+		gap: 0.15rem 1.25rem;
+		padding: 1.1rem 0;
+		border-bottom: 1px solid var(--theme-border);
+	}
+	.scope dt {
+		font-weight: 700;
+	}
+	.scope dd {
+		margin: 0;
+	}
+	@media (max-width: 720px) {
+		.scope > div {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+		}
+		.scope dd {
+			grid-column: 2;
+		}
+		.scope dt {
+			grid-row: 1 / span 3;
+		}
 	}
 </style>

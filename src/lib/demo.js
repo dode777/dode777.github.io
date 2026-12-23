@@ -28,6 +28,8 @@ export function initialState(data) {
 		reason: 0,
 		clock: 14 * 60 + 5,
 		log: [],
+		// 한 번이라도 만졌는지. 만지기 전에는 추가 버튼이 눈에 띄게 깜빡입니다.
+		touched: false,
 		changed: null,
 	};
 	state.log = data.rows
@@ -57,6 +59,7 @@ const openRequests = (state) => state.requests.filter((r) => r.status !== 'appro
 /** 사용자의 동작 하나를 상태에 적용합니다. 받아들일 수 없는 동작이면 아무것도 바꾸지 않습니다. */
 export function act(state, data, action, value) {
 	state.changed = null;
+	state.touched = true;
 	if (action === 'panel') {
 		if (PANELS.includes(value)) state.panel = value;
 		return;
@@ -99,8 +102,11 @@ export function act(state, data, action, value) {
 const number = (n) => n.toLocaleString('en-US');
 const clock = (minutes) =>
 	`${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
-const button = (action, label, { value = '', kind = '', disabled = false } = {}) =>
-	`<button type="button" class="demo-btn ${kind}" data-act="${action}" data-value="${esc(value)}" data-key="${action}:${esc(value)}"${disabled ? ' disabled' : ''}>${esc(label)}</button>`;
+const icon = (path) =>
+	`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
+const LOCK = icon('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
+const button = (action, label, { value = '', kind = '' } = {}) =>
+	`<button type="button" class="demo-btn ${kind}" data-act="${action}" data-value="${esc(value)}" data-key="${action}:${esc(value)}">${esc(label)}</button>`;
 const options = (list, selected) =>
 	list
 		.map((o) => `<option value="${esc(o.id)}"${o.id === selected ? ' selected' : ''}>${esc(o.name)}</option>`)
@@ -134,12 +140,12 @@ const views = {
 		const sum = totals(state, data);
 		const mark = (on) => (on ? ' class="is-changed"' : '');
 		const form = state.closed
-			? `<p class="demo-note">${esc(entry.locked)}</p>`
+			? `<div class="demo-locked"><span class="demo-state is-locked">${LOCK}${esc(entry.locked)}</span>${button('panel', data.menu.closing, { value: 'closing' })}</div>`
 			: `<form class="demo-form" data-form="add">
 				<label><span>${esc(entry.client)}</span><select data-draft="client" data-key="client">${options(state.clients, state.draft.client)}</select></label>
 				<label><span>${esc(entry.item)}</span><select data-draft="item" data-key="item">${options(data.items, state.draft.item)}</select></label>
 				<label class="demo-form__qty"><span>${esc(entry.qty)}</span><input type="number" inputmode="numeric" min="1" max="${MAX_QTY}" step="1" required value="${esc(state.draft.qty)}" data-draft="qty" data-key="qty"></label>
-				<button type="submit" class="demo-btn is-main" data-key="add">${esc(entry.add)}</button>
+				<button type="submit" class="demo-btn is-main${state.touched ? '' : ' is-hint'}" data-key="add">${esc(entry.add)}</button>
 			</form>`;
 		const rows = state.rows
 			.map(
@@ -185,13 +191,12 @@ const views = {
 		const open = openRequests(state);
 		const foot = state.closed
 			? `<label><span>${esc(t.reason)}</span><select data-reason data-key="reason">${t.reasons.map((r, i) => `<option value="${i}"${i === state.reason ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>${button('reopen', t.reopen)}`
-			: button('close', t.close, { kind: 'is-main', disabled: open > 0 });
+			: `<button type="button" class="demo-btn is-main" data-act="close" data-value="" data-key="close:"${open > 0 ? ' disabled' : ''}>${open > 0 ? LOCK : ''}${esc(t.close)}</button>`;
 		return `<dl class="demo-figures">
 				<div><dt>${esc(t.entries)}</dt><dd>${number(sum.count)}</dd></div>
-				<div><dt>${esc(t.open)}</dt><dd>${number(open)}</dd></div>
+				<div><dt>${esc(t.open)}</dt><dd>${open > 0 ? button('panel', `${open} →`, { value: 'requests', kind: 'is-alert' }) : '0'}</dd></div>
 				<div><dt>${esc(t.amount)}</dt><dd>${esc(fill(data.money, { n: number(sum.month) }))}</dd></div>
 			</dl>
-			<p class="demo-note">${esc(state.closed ? t.done : open > 0 ? t.blocked : t.ready)}</p>
 			<div class="demo-close">${foot}</div>`;
 	},
 
